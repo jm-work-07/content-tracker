@@ -54,29 +54,6 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Reset Confirmation Modal -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-agency-deep/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl border-t-4 border-agency-alert">
-      <div class="flex items-center gap-3 text-agency-alert mb-3">
-        <svg class="w-7 h-7 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-        </svg>
-        <h3 class="text-2xl font-bold text-agency-navy">Reset All Progress?</h3>
-      </div>
-      <p class="text-slate-600 text-sm leading-relaxed mb-6">
-        This clears all checkboxes, compliance approvals, notes, and lead logs across your local browser and connected Firebase database. Export a JSON backup first if you want a copy.
-      </p>
-      <div class="flex flex-col sm:flex-row justify-end gap-3">
-        <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-lg font-bold text-agency-navy bg-agency-mist hover:bg-[#dbe7f0] text-sm transition cursor-pointer">
-          Cancel
-        </button>
-        <button onclick="confirmResetAll()" class="px-4 py-2.5 rounded-lg font-bold text-white bg-agency-alert hover:bg-[#963f1d] text-sm transition cursor-pointer">
-          Yes, Reset Everything
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Hidden File Input for JSON Restore -->
   <input type="file" id="import-file-input" accept=".json" class="hidden" />
 
@@ -111,9 +88,6 @@
           </button>
           <button onclick="triggerImport()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent hover:bg-white/10 text-white border border-white/40 text-xs sm:text-sm font-bold transition cursor-pointer">
             Restore JSON
-          </button>
-          <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-transparent hover:bg-agency-alert text-white/80 hover:text-white border border-white/20 hover:border-agency-alert text-xs sm:text-sm font-bold transition cursor-pointer">
-            Reset
           </button>
         </div>
       </div>
@@ -1652,6 +1626,7 @@
 
     let firebasePollTimer = null;
     let isRemoteUpdating = false;
+    let initialPullDone = false; // safety: never push to Firebase before reading it first
 
     function defaultPostState() {
       return {
@@ -1670,7 +1645,8 @@
       INITIAL_POSTS.forEach(p => {
         posts[p.day] = defaultPostState();
       });
-      return { posts, lastUpdated: Date.now() };
+      // lastUpdated 0 = blank state is always treated as OLDEST, so it can never overwrite synced data
+      return { posts, lastUpdated: 0 };
     }
 
     function loadLocalState() {
@@ -1684,7 +1660,7 @@
             base.posts[p.day] = { ...defaultPostState(), ...parsed.posts[p.day] };
           }
         });
-        base.lastUpdated = parsed.lastUpdated || Date.now();
+        base.lastUpdated = parsed.lastUpdated || 0;
         return base;
       } catch (err) {
         console.error('Error loading local state:', err);
@@ -1721,7 +1697,7 @@
     }
 
     async function pushToFirebase() {
-      if (!HARDCODED_DB_URL || isRemoteUpdating) return;
+      if (!HARDCODED_DB_URL || isRemoteUpdating || !initialPullDone) return;
       try {
         const endpoint = `${HARDCODED_DB_URL}/johnsonAgencyTracker.json`;
         const res = await fetch(endpoint, {
@@ -1747,6 +1723,7 @@
         const res = await fetch(endpoint);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+        initialPullDone = true;
         if (data && data.posts) {
           if (!data.lastUpdated || data.lastUpdated > appState.lastUpdated) {
             isRemoteUpdating = true;
@@ -1809,27 +1786,6 @@
         toast.style.transform = 'translateY(8px)';
         setTimeout(() => toast.remove(), 300);
       }, 2600);
-    }
-
-    function openResetModal() {
-      const m = document.getElementById('reset-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeResetModal() {
-      const m = document.getElementById('reset-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function confirmResetAll() {
-      appState = buildDefaultState();
-      saveLocalState();
-      pushToFirebase();
-      closeResetModal();
-      renderAll();
-      showToast('All 30 days reset.', 'info');
     }
 
     // =========================================================================
