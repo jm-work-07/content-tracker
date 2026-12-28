@@ -74,7 +74,7 @@
               January 2027 Content Tracker
             </h1>
             <p class="font-display italic text-agency-gold text-base mt-1">Personalized Service. Trusted Advice.</p>
-            <p class="text-white/70 text-xs mt-1.5 tracking-wide">Jan 1–29, 2027 · Mon–Fri · 2–3 Posts a Day · Did You Know? + Myth vs. Fact · Office: (901) 498-5001 · VA Shift: 9:00 AM – 1:00 PM ET</p>
+            <p class="text-white/70 text-xs mt-1.5 tracking-wide">Jan 1–29, 2027 · Mon–Fri · 2–3 Posts a Day · 4 Styles: Did You Know? · Myth vs. Fact · Quick Tips · Common Mistakes · Office: (901) 498-5001 · VA Shift: 9:00 AM – 1:00 PM ET</p>
           </div>
         </div>
 
@@ -233,7 +233,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <div>
           <label for="week-filter" class="block eyebrow text-agency-steel mb-1.5">Filter by Week</label>
           <select id="week-filter" onchange="setWeekFilter(this.value)" class="w-full rounded-lg border border-agency-line bg-white px-3.5 py-2.5 text-sm font-bold text-agency-navy focus:outline-none focus:ring-2 focus:ring-agency-gold">
@@ -254,6 +254,17 @@
             <option value="Carousel">🎠 Carousel (11)</option>
             <option value="Text Post">📝 Text Post (14)</option>
             <option value="Blog Post">✍️ Blog Post (4)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="style-filter" class="block eyebrow text-agency-steel mb-1.5">Filter by Content Style</label>
+          <select id="style-filter" onchange="setStyleFilter(this.value)" class="w-full rounded-lg border border-agency-line bg-white px-3.5 py-2.5 text-sm font-bold text-agency-navy focus:outline-none focus:ring-2 focus:ring-agency-gold">
+            <option value="all">All Styles (46)</option>
+            <option value="Did You Know?">💡 Did You Know? (10)</option>
+            <option value="Myth vs. Fact">⚖️ Myth vs. Fact (12)</option>
+            <option value="Quick Tips">✅ Quick Tips (12)</option>
+            <option value="Common Mistakes">⛔ Common Mistakes (12)</option>
           </select>
         </div>
 
@@ -309,7 +320,7 @@
     const FIREBASE_DB_URL = "https://johnson-agency-sync-default-rtdb.firebaseio.com/";
 
     // =========================================================================
-    // JANUARY 2027 DATASET — 2–3 POSTS PER WEEKDAY (46 POSTS, JAN 1–29; 3 ON DAYS WITH NO REEL), "DID YOU KNOW?" + "MYTH vs. FACT"
+    // JANUARY 2027 DATASET — 2–3 POSTS PER WEEKDAY (46 POSTS, JAN 1–29; 3 ON DAYS WITH NO REEL), 4 ROTATING STYLES: "DID YOU KNOW?", "MYTH vs. FACT", "QUICK TIPS", "COMMON MISTAKES"
     // Lines covered: Auto, Homeowners, Renters, Life, Landlord, Mobile Home, Boat, RV, ATV, Business
     // =========================================================================
     const INITIAL_POSTS = [
@@ -321,24 +332,26 @@
         "dayOfWeek": "Friday",
         "scheduleLabel": "Week 1 • Friday, Jan 1, 2027 • 7:30 AM CT",
         "format": "Text Post",
-        "topic": "New Year — Did You Know? Life changes can leave gaps in your coverage",
-        "hook": "DID YOU KNOW? Your insurance doesn't update itself when your life changes.",
+        "topic": "New Year — Common Mistake: Not updating your insurance after life changes",
+        "hook": "COMMON MISTAKE: Letting last year's policy cover this year's life.",
         "cta": "Comment \"REVIEW\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #NewYearChecklist #InsuranceTips #BartlettTN #TheJohnsonAgency",
-        "caption": "DID YOU KNOW? Your insurance policy does not update itself when your life changes.\n\nA new car, a new home, a renovation, a marriage, a new baby, a teen driver, or a home business can all change what you need.\n\nIf your policy still reflects last year's life, you may have gaps you don't know about.\n\nStart 2027 with a quick coverage check.\n\nComment \"REVIEW\" and we will help you go over it.\n\nUse our free guide, Beyond the Basics: Understanding Your Insurance Coverage, as your New Year checklist.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check your policies against your 2027 plans? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee all our auto, home, life, and business coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #NewYearChecklist #InsuranceTips #BartlettTN #TheJohnsonAgency",
+        "caption": "COMMON MISTAKE: Assuming your insurance updates itself when your life changes. It doesn't.\n\nA new car, a new home, a renovation, a marriage, a new baby, a teen driver, or a home business can all change what you need.\n\nIf your policy still reflects last year's life, you may have gaps you don't know about.\n\nStart 2027 with a quick coverage check.\n\nComment \"REVIEW\" and we will help you go over it.\n\nUse our free guide, Beyond the Basics: Understanding Your Insurance Coverage, as your New Year checklist.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check your policies against your 2027 plans? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee all our auto, home, life, and business coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: a 2027 planner/calendar on a desk with keys and a coffee mug (Pexels search: \"new year planner desk\"). Navy overlay 45%.",
             "image": "Small gold checklist icon.",
-            "text": "Headline: 'DID YOU KNOW?' Main: 'Your policy doesn't update when your life does.' Sub: 'New car • New home • New baby • Teen driver • Home business'",
-            "textStyle": "Gold \"DID YOU KNOW?\" tag top-left in Lato Black caps. Main line white Playfair Display Bold 54pt. Sub-list white Lato 26pt with gold bullets. Logo bottom-right.",
+            "text": "Headline: 'COMMON MISTAKE' Main: 'Last year's policy. This year's life.' Sub: 'New car • New home • New baby • Teen driver • Home business'",
+            "textStyle": "Alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon top-left in Lato Black caps. Main line white Playfair Display Bold 54pt. Sub-list white Lato 26pt with gold bullets. Logo bottom-right.",
             "designNote": "Clean, hopeful New Year feel. Keep the photo bright; text sits in the upper half."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Friday, Jan 1, 2027, 7:30 AM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Friday, Jan 1, 2027, 7:30 AM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 2,
@@ -359,7 +372,7 @@
           "faceStyle": "No Face",
           "faceNote": "No one on camera. Real-world stock footage + bold animated text. Audio: Michael records the script as a voiceover on his phone (quiet room, phone 6 inches from mouth), or the VA uses text + trending instrumental only.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A gold \"DID YOU KNOW?\" or \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
+          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A \"DID YOU KNOW?\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
           "music": "Upbeat modern pop instrumental (CapCut library: search \"new year upbeat\"). Beat-sync each numbered item.",
           "shotList": [
             {
@@ -435,8 +448,10 @@
             "Comment \"REVIEW\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 1, 2027, 12:15 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 1, 2027, 12:15 PM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 3,
@@ -527,8 +542,10 @@
             "Comment \"PIPES\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Monday, Jan 4, 2027, 8:00 AM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Monday, Jan 4, 2027, 8:00 AM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 4,
@@ -538,18 +555,18 @@
         "dayOfWeek": "Monday",
         "scheduleLabel": "Week 2 • Monday, Jan 4, 2027 • 4:30 PM CT",
         "format": "Carousel",
-        "topic": "Homeowners — Did You Know? 5 ways to stop frozen pipes before they start",
-        "hook": "DID YOU KNOW? Five simple steps can keep your pipes from freezing this week.",
+        "topic": "Homeowners — Quick Tips: 5 ways to stop frozen pipes before they start",
+        "hook": "QUICK TIPS: 5 simple steps to keep your pipes from freezing this week.",
         "cta": "Comment \"FREEZE\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #FrozenPipes #WinterHomeTips #BartlettTN #HomeownersInsurance",
-        "caption": "DID YOU KNOW? A few simple steps can help keep your pipes from freezing during a cold snap:\n\n1. Keep the heat at 55°F or higher, day and night.\n2. Let cold water drip from faucets on outside walls.\n3. Open sink cabinet doors so warm air reaches the pipes.\n4. Disconnect garden hoses and cover outdoor faucets.\n5. Know where your main water shutoff valve is.\n\nSave this post for the next freeze warning.\n\nComment \"FREEZE\" and we will send you the checklist.\n\nGet the full picture of your water damage coverage in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to make sure your home is covered if a pipe bursts anyway? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn more about homeowners coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #FrozenPipes #WinterHomeTips #BartlettTN #HomeownersInsurance",
+        "caption": "QUICK TIPS: 5 simple steps to help keep your pipes from freezing during a cold snap:\n\n1. Keep the heat at 55°F or higher, day and night.\n2. Let cold water drip from faucets on outside walls.\n3. Open sink cabinet doors so warm air reaches the pipes.\n4. Disconnect garden hoses and cover outdoor faucets.\n5. Know where your main water shutoff valve is.\n\nSave this post for the next freeze warning.\n\nComment \"FREEZE\" and we will send you the checklist.\n\nGet the full picture of your water damage coverage in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to make sure your home is covered if a pipe bursts anyway? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn more about homeowners coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "7-Slide Carousel · 1080×1350 px (4:5) · PNG",
           "deliveryTone": "Informative and scannable. One idea per slide, real photos, bold short headlines.",
           "carouselStyle": {
             "concept": "\"Freeze Warning\": weather-alert style. Slide 1 looks like a phone weather alert over a real frosty window photo; each tip is a real photo of that exact action.",
-            "motif": "Phone-notification banner + ice-blue frost texture along slide edges + numbered gold badges.",
+            "motif": "Phone-notification banner + ice-blue frost texture along slide edges + numbered gold badges. Slide 1 carries a blue \"QUICK TIPS\" tag with a check icon.",
             "canva": [
               "Canva → Instagram Post (4:5). Build slide 1 and 2, then duplicate slide 2 for the rest so headline, counter and swipe pill stay in the same spot.",
               "Photos: real-world images from Pexels, Pixabay or Canva Pro (search terms are listed per slide). Add a navy overlay at 35–55% so white text stays readable.",
@@ -562,7 +579,7 @@
               "headline": "FREEZE WARNING",
               "background": "Real photo: frost on a window at night (\"frosted window night\") with 50% navy overlay",
               "image": "A phone-style alert banner across the top: '❄️ Freeze Warning — Bartlett, TN'.",
-              "text": "DID YOU KNOW? 5 steps can stop frozen pipes before they start.",
+              "text": "QUICK TIPS: 5 ways to stop frozen pipes before they start.",
               "layout": "Alert banner top third; headline center; swipe pill bottom-right.",
               "designNote": "Alert banner white with navy text; headline white Playfair Display Bold 58pt."
             },
@@ -621,8 +638,10 @@
               "designNote": "White Playfair Display Bold 44pt; logo + (901) 498-5001 bottom. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Monday, Jan 4, 2027, 4:30 PM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Monday, Jan 4, 2027, 4:30 PM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 5,
@@ -632,24 +651,26 @@
         "dayOfWeek": "Tuesday",
         "scheduleLabel": "Week 2 • Tuesday, Jan 5, 2027 • 9:00 AM CT",
         "format": "Text Post",
-        "topic": "Homeowners — Did You Know? Heating is a top cause of winter home fires",
-        "hook": "DID YOU KNOW? Nearly half of home heating fires happen in December, January, and February.",
+        "topic": "Homeowners — Quick Tips: 3 space heater habits for a safer winter",
+        "hook": "QUICK TIPS: 3 space heater habits that help prevent winter home fires.",
         "cta": "Comment \"SAFE\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #FireSafety #SpaceHeaterSafety #BartlettTN #HomeownersInsurance",
-        "caption": "DID YOU KNOW? According to the National Fire Protection Association, nearly half of U.S. home heating fires happen in December, January, and February.\n\nSpace heaters are a big part of the risk.\n\nThree quick habits:\n• Keep anything that can burn at least 3 feet away from heaters.\n• Turn space heaters off when you leave the room or go to bed.\n• Test your smoke alarms this week.\n\nHomeowners and renters insurance can help after a covered fire. Prevention helps more.\n\nComment \"SAFE\" and we will review your fire coverage with you.\n\nFind out what your policy covers after a fire in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to make sure your home and belongings are covered? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee home and renters coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #FireSafety #SpaceHeaterSafety #BartlettTN #HomeownersInsurance",
+        "caption": "QUICK TIPS for a safer winter. According to the National Fire Protection Association, nearly half of U.S. home heating fires happen in December, January, and February.\n\nSpace heaters are a big part of the risk.\n\nThree quick habits:\n• Keep anything that can burn at least 3 feet away from heaters.\n• Turn space heaters off when you leave the room or go to bed.\n• Test your smoke alarms this week.\n\nHomeowners and renters insurance can help after a covered fire. Prevention helps more.\n\nComment \"SAFE\" and we will review your fire coverage with you.\n\nFind out what your policy covers after a fire in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to make sure your home and belongings are covered? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee home and renters coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: a space heater glowing in a cozy living room at night (Pexels: \"space heater living room\"). Navy overlay 40% on the top half only.",
             "image": "Gold '3 ft' measurement line graphic between the heater and a couch.",
-            "text": "Headline: 'DID YOU KNOW?' Main: 'Nearly half of home heating fires happen Dec–Feb.' Sub: 'Keep heaters 3 ft from anything that can burn.' Source line: 'Source: NFPA'",
-            "textStyle": "Gold \"DID YOU KNOW?\" tag top-left in Lato Black caps. Main white Playfair Display Bold 48pt. Sub Lato 26pt. Source line Lato 14pt.",
+            "text": "Headline: 'QUICK TIPS' Main: '3 space heater habits for a safer winter.' List: '3 ft clear • Off when you leave the room • Test smoke alarms' Source line: 'Nearly half of home heating fires happen Dec–Feb. Source: NFPA'",
+            "textStyle": "Blue \"QUICK TIPS\" tag with a check icon top-left in Lato Black caps. Main white Playfair Display Bold 48pt. Sub Lato 26pt. Source line Lato 14pt.",
             "designNote": "Warm, cozy photo, not scary. The 3-ft line is the visual hook."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Tuesday, Jan 5, 2027, 9:00 AM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Tuesday, Jan 5, 2027, 9:00 AM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 6,
@@ -670,7 +691,7 @@
           "faceStyle": "Minimal Face",
           "faceNote": "Michael never faces the camera fully: hands, over-the-shoulder, walking-away or silhouette shots, plus B-roll. His voice carries the script as a voiceover. Optional: a 1-second smile + wave at the very end.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Smooth match cuts between hands/B-roll shots. Text tracks onto real objects (e.g., label sticks to a pipe or a car door) using CapCut's motion tracking. Split-screen MYTH (left, desaturated) vs FACT (right, full color) wipe. Captions word-by-word.",
+          "motionStyle": "Smooth match cuts between hands/B-roll shots. Text tracks onto real objects (e.g., label sticks to a pipe or a car door) using CapCut's motion tracking. Split-screen wipe reveal: question (left, desaturated) vs answer (right, full color) with a \"DID YOU KNOW?\" tag. Captions word-by-word.",
           "music": "Clean electronic beat, light and modern (CapCut: \"tech minimal\").",
           "shotList": [
             {
@@ -738,8 +759,10 @@
             "Comment \"ICE\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Tuesday, Jan 5, 2027, 5:30 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Tuesday, Jan 5, 2027, 5:30 PM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 7,
@@ -814,8 +837,10 @@
               "designNote": "Navy Playfair Display Bold 44pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Wednesday, Jan 6, 2027, 7:45 AM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Wednesday, Jan 6, 2027, 7:45 AM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 8,
@@ -825,12 +850,12 @@
         "dayOfWeek": "Wednesday",
         "scheduleLabel": "Week 2 • Wednesday, Jan 6, 2027 • 6:00 PM CT",
         "format": "Blog Post",
-        "topic": "Homeowners — Winter Insurance Checklist for Tennessee Homeowners (Blog Post)",
-        "hook": "DID YOU KNOW? Most winter home claims start with something small. Here's your checklist.",
+        "topic": "Homeowners — Quick Tips: Winter Insurance Checklist for Tennessee Homeowners (Blog Post)",
+        "hook": "QUICK TIPS: 7 winter checks that take about an hour. Here's your checklist.",
         "cta": "Book a call",
         "complianceRequired": true,
-        "hashtags": "#WinterChecklist #HomeownersInsurance #BartlettTN #TennesseeHomes",
-        "caption": "Blog Post: The Tennessee Homeowner's Winter Insurance Checklist\n\nDID YOU KNOW? Frozen pipes, heating fires, and storm damage are some of the most common winter problems for homeowners.\n\nOur new blog covers 7 quick checks to protect your home and what your homeowners policy usually covers if something goes wrong.\n\nPair the blog with our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to walk through the checklist with your policy in hand? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nRead the full blog post on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #WinterChecklist #HomeownersInsurance #BartlettTN #TennesseeHomes",
+        "caption": "Blog Post: The Tennessee Homeowner's Winter Insurance Checklist\n\nQUICK TIPS: Frozen pipes, heating fires, and storm damage are some of the most common winter problems for homeowners. A few quick checks now can help prevent them.\n\nOur new blog covers 7 quick checks to protect your home and what your homeowners policy usually covers if something goes wrong.\n\nPair the blog with our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to walk through the checklist with your policy in hand? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nRead the full blog post on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Blog Post (800–1,000 words) + Featured Image (1200×630 px) + share graphic",
           "deliveryTone": "Helpful and plain-spoken. Short sections, real examples, no jargon.",
@@ -849,8 +874,10 @@
               "CTA: Book a free, no-pressure coverage review with Michael Johnson. (901) 498-5001."
             ]
           },
-          "vaChecklist": "1) Submit the blog draft for compliance review. 2) Publish on the website with the featured image (1200×630). 3) Share the link on FB + IG for Wednesday, Jan 6, 2027, 6:00 PM CT with the teaser caption."
-        }
+          "vaChecklist": "1) Submit the blog draft for compliance review. 2) Publish on the website with the featured image (1200×630). 3) Share the link on FB + IG for Wednesday, Jan 6, 2027, 6:00 PM CT with the teaser caption.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 9,
@@ -860,24 +887,26 @@
         "dayOfWeek": "Wednesday",
         "scheduleLabel": "Week 2 • Wednesday, Jan 6, 2027 • 7:30 PM CT",
         "format": "Text Post",
-        "topic": "Auto — Myth: My personal car insurance covers me while I drive for a delivery or rideshare app",
-        "hook": "MYTH: My car insurance covers me on delivery and rideshare trips. FACT: Many personal policies limit or exclude that.",
+        "topic": "Auto — Common Mistake: Driving for a delivery or rideshare app without telling your insurer",
+        "hook": "COMMON MISTAKE: Driving for a delivery or rideshare app on a personal policy without asking.",
         "cta": "Comment \"GIG\"",
         "complianceRequired": true,
-        "hashtags": "#MythVsFact #RideshareDriver #DeliveryDriver #AutoInsurance #BartlettTN",
-        "caption": "MYTH: My personal car insurance covers me when I drive for a food delivery or rideshare app.\n\nFACT: Many personal auto policies limit or exclude coverage while you are using your car to earn money.\n\nThe app company may carry some coverage, but it often depends on whether you are logged in, waiting for a request, or on a trip.\n\nThat can leave gaps. Many insurers offer a rideshare or delivery add-on to close them.\n\nDrive for an app, even part-time? Comment \"GIG\" and we will check your policy.\n\nSee what your auto policy does and doesn't cover in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nPicking up delivery shifts this year? Book a free, no-pressure coverage review with Michael before your next trip.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #RideshareDriver #DeliveryDriver #AutoInsurance #BartlettTN",
+        "caption": "COMMON MISTAKE: Driving for a food delivery or rideshare app without telling your insurance agent.\n\nWhy it matters: many personal auto policies limit or exclude coverage while you are using your car to earn money.\n\nThe app company may carry some coverage, but it often depends on whether you are logged in, waiting for a request, or on a trip.\n\nThat can leave gaps. Many insurers offer a rideshare or delivery add-on to close them.\n\nDrive for an app, even part-time? Comment \"GIG\" and we will check your policy.\n\nSee what your auto policy does and doesn't cover in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nPicking up delivery shifts this year? Book a free, no-pressure coverage review with Michael before your next trip.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: a phone on a car dashboard mount showing a map, driver's hands on the wheel at night (\"phone dashboard map night\"). No app logos visible.",
-            "image": "Split layout: MYTH on navy left half, FACT on white right half. Small gold phone icon above the FACT side.",
-            "text": "MYTH: 'My car insurance covers my delivery trips.' FACT: 'Many personal policies limit or exclude it. Ask about a rideshare/delivery add-on.'",
-            "textStyle": "Split MYTH / FACT layout: MYTH in white on navy, FACT in navy on white. Playfair Display Bold 38pt; tags in Lato Black caps.",
+            "image": "Split layout: MISTAKE on navy left half (orange ✕ icon), DO THIS on white right half (green ✓ icon). Small gold phone icon above the DO THIS side.",
+            "text": "MISTAKE: 'Driving for an app on a personal policy without asking.' DO THIS: 'Tell your agent and ask about a rideshare/delivery add-on.'",
+            "textStyle": "Split MISTAKE / DO THIS layout: MISTAKE in white on navy with an orange ✕ icon, DO THIS in navy on white with a green ✓ icon. Playfair Display Bold 38pt; tags in Lato Black caps.",
             "designNote": "Blur any app name or logo on the phone screen before posting."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Wednesday, Jan 6, 2027, 7:30 PM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Wednesday, Jan 6, 2027, 7:30 PM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 10,
@@ -887,18 +916,18 @@
         "dayOfWeek": "Thursday",
         "scheduleLabel": "Week 2 • Thursday, Jan 7, 2027 • 7:30 AM CT",
         "format": "Reel",
-        "topic": "Homeowners — Did You Know? Finding your water shutoff can save thousands",
-        "hook": "DID YOU KNOW? Knowing where your main water shutoff is can save you thousands.",
+        "topic": "Homeowners — Quick Tip: Find your water shutoff before you need it",
+        "hook": "QUICK TIP: Find your main water shutoff today. It can save you thousands.",
         "cta": "Comment \"VALVE\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #HomeTips #WaterDamage #BartlettTN #HomeownersInsurance",
-        "caption": "DID YOU KNOW? Knowing where your main water shutoff valve is can save you thousands of dollars if a pipe bursts.\n\nThe longer water runs, the more damage it does to floors, walls, and belongings.\n\nFind it today. It is usually near the water meter, in a crawl space, basement, garage, or where the main line enters the house.\n\nLabel it. Show everyone in the house.\n\nComment \"VALVE\" and we will check your water damage coverage.\n\nLearn how water damage claims work in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to know what your policy covers if water does get in? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our homeowners coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #HomeTips #WaterDamage #BartlettTN #HomeownersInsurance",
+        "caption": "QUICK TIP: Find your main water shutoff valve today. Knowing where it is can save you thousands of dollars if a pipe bursts.\n\nThe longer water runs, the more damage it does to floors, walls, and belongings.\n\nFind it today. It is usually near the water meter, in a crawl space, basement, garage, or where the main line enters the house.\n\nLabel it. Show everyone in the house.\n\nComment \"VALVE\" and we will check your water damage coverage.\n\nLearn how water damage claims work in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to know what your policy covers if water does get in? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our homeowners coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "No Face Reel · 9:16 vertical · 25 seconds",
           "faceStyle": "No Face",
           "faceNote": "No one on camera. Real-world stock footage + bold animated text. Audio: Michael records the script as a voiceover on his phone (quiet room, phone 6 inches from mouth), or the VA uses text + trending instrumental only.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A gold \"DID YOU KNOW?\" or \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
+          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A \"QUICK TIP\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
           "music": "Ticking-clock percussion that builds, then resolves (CapCut: \"countdown beat\").",
           "shotList": [
             {
@@ -938,7 +967,7 @@
             {
               "heading": "Main Message",
               "lines": [
-                "Did you know? Finding it now can save you thousands if a pipe bursts."
+                "Quick tip: find it today. It can save you thousands if a pipe bursts."
               ]
             },
             {
@@ -958,7 +987,7 @@
             }
           ],
           "onScreenText": [
-            "DID YOU KNOW?",
+            "QUICK TIP",
             "Find your water shutoff NOW",
             "Every minute = more damage",
             "Meter • Crawl space • Garage",
@@ -966,8 +995,10 @@
             "Comment \"VALVE\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Thursday, Jan 7, 2027, 7:30 AM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Thursday, Jan 7, 2027, 7:30 AM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 11,
@@ -993,8 +1024,10 @@
             "textStyle": "Split MYTH / FACT layout: MYTH in white on navy, FACT in navy on white. Playfair Display Bold 40pt; tags in Lato Black caps.",
             "designNote": "Photo strip across the top 40%; myth/fact split below."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Thursday, Jan 7, 2027, 12:15 PM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Thursday, Jan 7, 2027, 12:15 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 12,
@@ -1078,8 +1111,10 @@
               "designNote": "Navy Playfair Display Bold 44pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Friday, Jan 8, 2027, 8:00 AM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Friday, Jan 8, 2027, 8:00 AM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 13,
@@ -1165,8 +1200,10 @@
             "Comment \"LIFE\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 8, 2027, 4:30 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 8, 2027, 4:30 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 14,
@@ -1176,24 +1213,26 @@
         "dayOfWeek": "Monday",
         "scheduleLabel": "Week 3 • Monday, Jan 11, 2027 • 9:00 AM CT",
         "format": "Text Post",
-        "topic": "Auto + Home — Did You Know? Bundling can lower what you pay",
-        "hook": "DID YOU KNOW? Bundling your home and auto can qualify you for a discount.",
+        "topic": "Auto + Home — Common Mistake: Never comparing a home + auto bundle",
+        "hook": "COMMON MISTAKE: Never asking if a home + auto bundle would cost less.",
         "cta": "Comment \"BUNDLE\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #BundleAndSave #HomeAndAuto #BartlettTN #InsuranceTips",
-        "caption": "DID YOU KNOW? Many insurers offer a multi-policy discount when you insure your home (or renters) and your car with the same company.\n\nBundling can also mean one agent, one renewal conversation, and fewer gaps between policies.\n\nDiscounts vary by insurer and policy. A quick comparison shows whether it saves you money.\n\nComment \"BUNDLE\" and we will run the numbers with you.\n\nSee how home and auto coverage fit together in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to compare bundled vs. separate? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee home, auto, and life coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #BundleAndSave #HomeAndAuto #BartlettTN #InsuranceTips",
+        "caption": "COMMON MISTAKE: Buying home and auto from different companies without ever comparing a bundle.\n\nMany insurers offer a multi-policy discount when you insure your home (or renters) and your car with the same company.\n\nBundling can also mean one agent, one renewal conversation, and fewer gaps between policies.\n\nDiscounts vary by insurer and policy. A quick comparison shows whether it saves you money.\n\nComment \"BUNDLE\" and we will run the numbers with you.\n\nSee how home and auto coverage fit together in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to compare bundled vs. separate? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee home, auto, and life coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: a house with a car in the driveway at golden hour (\"house car driveway sunset\"). Navy overlay 40%.",
             "image": "Gold plus-sign graphic between a small house icon and a car icon.",
-            "text": "Headline: 'DID YOU KNOW?' Main: 'Home + Auto together can qualify for a discount.' Sub: 'One agent. One review. Fewer gaps.'",
-            "textStyle": "Gold \"DID YOU KNOW?\" tag top-left in Lato Black caps. Main white Playfair Display Bold 50pt; sub Lato 26pt.",
+            "text": "Headline: 'COMMON MISTAKE' Main: 'Never comparing a home + auto bundle.' Sub: 'One agent. One review. Fewer gaps.'",
+            "textStyle": "Alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon top-left in Lato Black caps. Main white Playfair Display Bold 50pt; sub Lato 26pt.",
             "designNote": "Icons in gold line art centered under the headline."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Monday, Jan 11, 2027, 9:00 AM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Monday, Jan 11, 2027, 9:00 AM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 15,
@@ -1214,7 +1253,7 @@
           "faceStyle": "No Face",
           "faceNote": "No one on camera. Real-world stock footage + bold animated text. Audio: Michael records the script as a voiceover on his phone (quiet room, phone 6 inches from mouth), or the VA uses text + trending instrumental only.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A gold \"DID YOU KNOW?\" or \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
+          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
           "music": "Upbeat lo-fi (CapCut: \"lofi upbeat\").",
           "shotList": [
             {
@@ -1274,8 +1313,10 @@
             "Comment \"CREDIT\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Monday, Jan 11, 2027, 5:30 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Monday, Jan 11, 2027, 5:30 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 16,
@@ -1285,18 +1326,18 @@
         "dayOfWeek": "Tuesday",
         "scheduleLabel": "Week 3 • Tuesday, Jan 12, 2027 • 7:45 AM CT",
         "format": "Carousel",
-        "topic": "Mobile Home — Did You Know? Winter prep can protect your claim",
-        "hook": "DID YOU KNOW? Winter prep on a mobile home can protect your home and your claim.",
+        "topic": "Mobile Home — Quick Tips: 4 winter checks that protect your home and your claim",
+        "hook": "QUICK TIPS: 4 winter checks for your mobile home.",
         "cta": "Comment \"MOBILE\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #MobileHomeInsurance #ManufacturedHomes #WinterTips #BartlettTN",
-        "caption": "DID YOU KNOW? Mobile and manufactured homes can be more exposed to freezing because pipes often run under the home.\n\nFour winter checks:\n1. Check skirting for gaps and holes.\n2. Use heat tape or insulation on exposed pipes.\n3. Inspect tie-downs and anchors.\n4. Keep the heat on at 55°F or higher.\n\nDamage from lack of maintenance is often not covered, so prep matters.\n\nComment \"MOBILE\" and we will review your mobile home coverage.\n\nLearn what a mobile home policy covers in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check your mobile home policy this winter? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn about mobile home coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #MobileHomeInsurance #ManufacturedHomes #WinterTips #BartlettTN",
+        "caption": "QUICK TIPS for mobile and manufactured homes. They can be more exposed to freezing because pipes often run under the home.\n\nFour winter checks:\n1. Check skirting for gaps and holes.\n2. Use heat tape or insulation on exposed pipes.\n3. Inspect tie-downs and anchors.\n4. Keep the heat on at 55°F or higher.\n\nDamage from lack of maintenance is often not covered, so prep matters.\n\nComment \"MOBILE\" and we will review your mobile home coverage.\n\nLearn what a mobile home policy covers in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check your mobile home policy this winter? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn about mobile home coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "6-Slide Carousel · 1080×1350 px (4:5) · PNG",
           "deliveryTone": "Informative and scannable. One idea per slide, real photos, bold short headlines.",
           "carouselStyle": {
             "concept": "\"Winter-Ready Walkaround\": the slides follow a walk around the outside of a manufactured home, one real photo per check.",
-            "motif": "Circular 'walkaround' progress ring in gold (fills 25% more each slide) + checkmark stamp.",
+            "motif": "Circular 'walkaround' progress ring in gold (fills 25% more each slide) + checkmark stamp. Slide 1 carries a blue \"QUICK TIPS\" tag with a check icon.",
             "canva": [
               "Canva → Instagram Post (4:5). Build slide 1 and 2, then duplicate slide 2 for the rest so headline, counter and swipe pill stay in the same spot.",
               "Photos: real-world images from Pexels, Pixabay or Canva Pro (search terms are listed per slide). Add a navy overlay at 35–55% so white text stays readable.",
@@ -1309,7 +1350,7 @@
               "headline": "WINTER-READY?",
               "background": "Real photo: manufactured home on a frosty morning (\"mobile home winter\") 45% overlay",
               "image": "Empty gold progress ring.",
-              "text": "DID YOU KNOW? 4 winter checks protect your mobile home — and your claim.",
+              "text": "QUICK TIPS: 4 winter checks protect your mobile home — and your claim.",
               "layout": "Headline center; ring top-right.",
               "designNote": "White Playfair Display Bold 52pt."
             },
@@ -1359,8 +1400,10 @@
               "designNote": "White Playfair Display Bold 40pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Tuesday, Jan 12, 2027, 7:45 AM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Tuesday, Jan 12, 2027, 7:45 AM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 17,
@@ -1374,7 +1417,7 @@
         "hook": "DID YOU KNOW? There's a simple 4-letter way to estimate your life insurance needs.",
         "cta": "Book a call",
         "complianceRequired": true,
-        "hashtags": "#LifeInsurance #FinancialPlanning #BartlettTN #TennesseeFamilies",
+        "hashtags": "#DidYouKnow #LifeInsurance #FinancialPlanning #BartlettTN #TennesseeFamilies",
         "caption": "Blog Post: How Much Life Insurance Do You Need? Try the DIME Method\n\nDID YOU KNOW? A simple method called DIME (Debt, Income, Mortgage, Education) can give you a starting estimate for life insurance in about 10 minutes.\n\nOur new blog walks you through it with a real example.\n\nGet the full basics in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to run DIME with your real numbers? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nRead the full blog post on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Blog Post (800–1,000 words) + Featured Image (1200×630 px) + share graphic",
@@ -1394,8 +1437,10 @@
               "CTA: Book a free, no-pressure coverage review with Michael Johnson. (901) 498-5001."
             ]
           },
-          "vaChecklist": "1) Submit the blog draft for compliance review. 2) Publish on the website with the featured image (1200×630). 3) Share the link on FB + IG for Tuesday, Jan 12, 2027, 6:00 PM CT with the teaser caption."
-        }
+          "vaChecklist": "1) Submit the blog draft for compliance review. 2) Publish on the website with the featured image (1200×630). 3) Share the link on FB + IG for Tuesday, Jan 12, 2027, 6:00 PM CT with the teaser caption.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 18,
@@ -1405,24 +1450,26 @@
         "dayOfWeek": "Tuesday",
         "scheduleLabel": "Week 3 • Tuesday, Jan 12, 2027 • 7:30 PM CT",
         "format": "Text Post",
-        "topic": "Home + Renters — Myth: My engagement ring is fully covered by my policy",
-        "hook": "MYTH: My ring is fully covered. FACT: Many policies cap jewelry theft at a set limit.",
+        "topic": "Home + Renters — Common Mistake: Not scheduling your engagement ring",
+        "hook": "COMMON MISTAKE: Assuming your ring is fully covered without scheduling it.",
         "cta": "Comment \"RING\"",
         "complianceRequired": true,
-        "hashtags": "#MythVsFact #JewelryInsurance #HomeownersInsurance #RentersInsurance #BartlettTN",
-        "caption": "MYTH: My engagement ring is fully covered by my home or renters policy.\n\nFACT: Many home and renters policies have a special limit for theft of jewelry, watches and similar valuables. That limit can be far less than what the item is worth.\n\nThe fix is called scheduling. You list the item on your policy, usually with an appraisal or receipt, so it is covered for its listed value.\n\nGot engaged over the holidays? Comment \"RING\" and we will check your limits.\n\nLearn how special limits work in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nNew ring, watch or heirloom? Book a free, no-pressure coverage review with Michael to make sure it's protected.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our home and renters coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #JewelryInsurance #HomeownersInsurance #RentersInsurance #BartlettTN",
+        "caption": "COMMON MISTAKE: Assuming your engagement ring is fully covered by your home or renters policy.\n\nWhy it matters: many home and renters policies have a special limit for theft of jewelry, watches and similar valuables. That limit can be far less than what the item is worth.\n\nThe fix is called scheduling. You list the item on your policy, usually with an appraisal or receipt, so it is covered for its listed value.\n\nGot engaged over the holidays? Comment \"RING\" and we will check your limits.\n\nLearn how special limits work in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nNew ring, watch or heirloom? Book a free, no-pressure coverage review with Michael to make sure it's protected.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our home and renters coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: close-up of a hand with an engagement ring on a soft background (\"engagement ring hand close up\"). Hand only, no face.",
             "image": "Gold price-tag graphic hanging from the ring reading 'Your limit: $____?'",
-            "text": "MYTH: 'My ring is fully covered.' FACT: 'Many policies cap jewelry theft. Schedule it to cover its value.'",
-            "textStyle": "Split MYTH / FACT layout: MYTH in white on navy, FACT in navy on white. Playfair Display Bold 40pt; tag text in Lato Black.",
+            "text": "MISTAKE: 'Assuming my ring is fully covered.' DO THIS: 'Check your jewelry limit and schedule the ring.'",
+            "textStyle": "Split MISTAKE / DO THIS layout: MISTAKE in white on navy with an orange ✕ icon, DO THIS in navy on white with a green ✓ icon. Playfair Display Bold 40pt; tag text in Lato Black.",
             "designNote": "Keep the photo warm and bright; navy only on the text panel."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Tuesday, Jan 12, 2027, 7:30 PM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Tuesday, Jan 12, 2027, 7:30 PM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 19,
@@ -1443,7 +1490,7 @@
           "faceStyle": "Minimal Face",
           "faceNote": "Michael never faces the camera fully: hands, over-the-shoulder, walking-away or silhouette shots, plus B-roll. His voice carries the script as a voiceover. Optional: a 1-second smile + wave at the very end.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Smooth match cuts between hands/B-roll shots. Text tracks onto real objects (e.g., label sticks to a pipe or a car door) using CapCut's motion tracking. Split-screen MYTH (left, desaturated) vs FACT (right, full color) wipe. Captions word-by-word.",
+          "motionStyle": "Smooth match cuts between hands/B-roll shots. Text tracks onto real objects (e.g., label sticks to a pipe or a car door) using CapCut's motion tracking. Split-screen wipe reveal: question (left, desaturated) vs answer (right, full color) with a \"DID YOU KNOW?\" tag. Captions word-by-word.",
           "music": "Calm, airy electronic (CapCut: \"chill ambient\").",
           "shotList": [
             {
@@ -1507,8 +1554,10 @@
             "Comment \"STORAGE\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Wednesday, Jan 13, 2027, 7:30 AM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Wednesday, Jan 13, 2027, 7:30 AM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 20,
@@ -1518,24 +1567,26 @@
         "dayOfWeek": "Wednesday",
         "scheduleLabel": "Week 3 • Wednesday, Jan 13, 2027 • 12:15 PM CT",
         "format": "Text Post",
-        "topic": "Landlord — Did You Know? A vacant rental may have limited coverage",
-        "hook": "DID YOU KNOW? If your rental sits empty too long, your coverage can shrink.",
+        "topic": "Landlord — Common Mistake: Leaving a rental vacant without telling your agent",
+        "hook": "COMMON MISTAKE: Letting a rental sit empty without telling your agent.",
         "cta": "Book a call (901-498-5001)",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #LandlordInsurance #RentalProperty #BartlettTN #RealEstateInvesting",
-        "caption": "DID YOU KNOW? Many landlord policies limit coverage when a property has been vacant for a set period, often 60 days.\n\nAfter that point, claims for things like vandalism, broken glass, or water damage may be limited or excluded.\n\nBetween tenants for a while? Tell your agent. You may need a vacancy endorsement or a vacant-property policy.\n\nCall 901-498-5001 to check your rental coverage.\n\nLearn how landlord policies work in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nBetween tenants? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn about landlord coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #LandlordInsurance #RentalProperty #BartlettTN #RealEstateInvesting",
+        "caption": "COMMON MISTAKE: Letting a rental sit empty for months without telling your agent.\n\nMany landlord policies limit coverage when a property has been vacant for a set period, often 60 days.\n\nAfter that point, claims for things like vandalism, broken glass, or water damage may be limited or excluded.\n\nBetween tenants for a while? Tell your agent. You may need a vacancy endorsement or a vacant-property policy.\n\nCall 901-498-5001 to check your rental coverage.\n\nLearn how landlord policies work in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nBetween tenants? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn about landlord coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: an empty, unfurnished living room with a 'For Rent' sign in the window (\"empty house for rent\").",
             "image": "Gold calendar icon with '60 DAYS' circled.",
-            "text": "Headline: 'DID YOU KNOW?' Main: 'A vacant rental can lose coverage.' Sub: 'Many policies limit claims after about 60 days empty.'",
-            "textStyle": "Gold \"DID YOU KNOW?\" tag top-left in Lato Black caps. Main white Playfair Display Bold 50pt on a navy band; sub Lato 26pt.",
+            "text": "Headline: 'COMMON MISTAKE' Main: 'Leaving a rental empty without telling us.' Sub: 'Many policies limit claims after about 60 days vacant.'",
+            "textStyle": "Alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon top-left in Lato Black caps. Main white Playfair Display Bold 50pt on a navy band; sub Lato 26pt.",
             "designNote": "Navy band across the bottom third; photo above."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Wednesday, Jan 13, 2027, 12:15 PM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Wednesday, Jan 13, 2027, 12:15 PM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 21,
@@ -1545,18 +1596,18 @@
         "dayOfWeek": "Thursday",
         "scheduleLabel": "Week 3 • Thursday, Jan 14, 2027 • 8:00 AM CT",
         "format": "Carousel",
-        "topic": "Auto — Did You Know? 5 discounts worth asking about",
-        "hook": "DID YOU KNOW? You may be missing auto discounts you already qualify for.",
+        "topic": "Auto — Quick Tips: 5 discounts worth asking about",
+        "hook": "QUICK TIPS: 5 auto discounts to ask about at your next renewal.",
         "cta": "Comment \"DISCOUNT\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #AutoInsurance #SaveMoney #BartlettTN #TennesseeDrivers",
-        "caption": "DID YOU KNOW? Many drivers qualify for discounts they never ask about.\n\nFive to ask about:\n1. Multi-policy (home + auto)\n2. Safe driver\n3. Good student\n4. Paid-in-full or automatic payments\n5. Vehicle safety features\n\nDiscounts and names vary by insurer, so ask what applies to you.\n\nComment \"DISCOUNT\" and we will check your policy.\n\nLearn what shapes your auto price in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check which discounts you qualify for? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #AutoInsurance #SaveMoney #BartlettTN #TennesseeDrivers",
+        "caption": "QUICK TIPS: Many drivers qualify for discounts they never ask about.\n\nFive to ask about:\n1. Multi-policy (home + auto)\n2. Safe driver\n3. Good student\n4. Paid-in-full or automatic payments\n5. Vehicle safety features\n\nDiscounts and names vary by insurer, so ask what applies to you.\n\nComment \"DISCOUNT\" and we will check your policy.\n\nLearn what shapes your auto price in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check which discounts you qualify for? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "7-Slide Carousel · 1080×1350 px (4:5) · PNG",
           "deliveryTone": "Informative and scannable. One idea per slide, real photos, bold short headlines.",
           "carouselStyle": {
             "concept": "\"The Discount Hunt\": a price-tag motif on real photos. Each discount is a gold tag hanging off a real object.",
-            "motif": "Gold price-tag cut-out with a hole and string + tag number.",
+            "motif": "Gold price-tag cut-out with a hole and string + tag number. Slide 1 carries a blue \"QUICK TIPS\" tag with a check icon.",
             "canva": [
               "Canva → Instagram Post (4:5). Build slide 1 and 2, then duplicate slide 2 for the rest so headline, counter and swipe pill stay in the same spot.",
               "Photos: real-world images from Pexels, Pixabay or Canva Pro (search terms are listed per slide). Add a navy overlay at 35–55% so white text stays readable.",
@@ -1569,7 +1620,7 @@
               "headline": "ARE YOU MISSING THESE?",
               "background": "Real photo: car dashboard at dusk (\"car dashboard night\") 45% overlay",
               "image": "Five small gold tags fanned out.",
-              "text": "DID YOU KNOW? 5 auto discounts most people never ask about.",
+              "text": "QUICK TIPS: 5 auto discounts most people never ask about.",
               "layout": "Headline upper; tags lower.",
               "designNote": "White Playfair Display Bold 52pt."
             },
@@ -1628,8 +1679,10 @@
               "designNote": "Navy Playfair Display Bold 40pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Thursday, Jan 14, 2027, 8:00 AM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Thursday, Jan 14, 2027, 8:00 AM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 22,
@@ -1714,8 +1767,10 @@
             "Comment \"BUSINESS\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Thursday, Jan 14, 2027, 4:30 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Thursday, Jan 14, 2027, 4:30 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 23,
@@ -1725,24 +1780,26 @@
         "dayOfWeek": "Friday",
         "scheduleLabel": "Week 3 • Friday, Jan 15, 2027 • 9:00 AM CT",
         "format": "Text Post",
-        "topic": "RV — Did You Know? Don't drop all coverage while your RV is stored",
-        "hook": "DID YOU KNOW? Canceling your RV insurance for winter can leave it unprotected in storage.",
+        "topic": "RV — Common Mistake: Canceling all RV coverage for the winter",
+        "hook": "COMMON MISTAKE: Canceling your RV insurance while it sits in storage.",
         "cta": "Comment \"RV\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #RVInsurance #RVLife #WinterStorage #BartlettTN",
-        "caption": "DID YOU KNOW? Dropping all RV coverage for the winter can leave you unprotected against theft, fire, hail, or a tree falling on it in storage.\n\nInstead of canceling, ask about a storage or lay-up option that keeps comprehensive coverage while it's parked.\n\nThen switch back to full coverage before your first spring trip.\n\nComment \"RV\" and we will review your options.\n\nLearn how RV coverage works in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nParking your RV for the season? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our RV coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #RVInsurance #RVLife #WinterStorage #BartlettTN",
+        "caption": "COMMON MISTAKE: Dropping all RV coverage for the winter. That can leave you unprotected against theft, fire, hail, or a tree falling on it in storage.\n\nInstead of canceling, ask about a storage or lay-up option that keeps comprehensive coverage while it's parked.\n\nThen switch back to full coverage before your first spring trip.\n\nComment \"RV\" and we will review your options.\n\nLearn how RV coverage works in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nParking your RV for the season? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our RV coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: an RV parked under a cover with frost on the ground (\"rv winter storage\").",
             "image": "Gold padlock + shield icon.",
-            "text": "Headline: 'DID YOU KNOW?' Main: 'Parked ≠ protected.' Sub: 'Ask about storage coverage instead of canceling.'",
-            "textStyle": "Gold \"DID YOU KNOW?\" tag top-left in Lato Black caps. 'Parked ≠ protected.' in white Playfair Display Bold 64pt.",
+            "text": "Headline: 'COMMON MISTAKE' Main: 'Parked ≠ protected.' Sub: 'Ask about storage coverage instead of canceling.'",
+            "textStyle": "Alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon top-left in Lato Black caps. 'Parked ≠ protected.' in white Playfair Display Bold 64pt.",
             "designNote": "Short, punchy main line is the hook."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Friday, Jan 15, 2027, 9:00 AM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Friday, Jan 15, 2027, 9:00 AM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 24,
@@ -1763,7 +1820,7 @@
           "faceStyle": "No Face",
           "faceNote": "No one on camera. Real-world stock footage + bold animated text. Audio: Michael records the script as a voiceover on his phone (quiet room, phone 6 inches from mouth), or the VA uses text + trending instrumental only.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A gold \"DID YOU KNOW?\" or \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
+          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
           "music": "Light, quirky pluck beat (CapCut: \"quirky pop\").",
           "shotList": [
             {
@@ -1822,8 +1879,10 @@
             "Comment \"CLAIM\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 15, 2027, 5:30 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 15, 2027, 5:30 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 25,
@@ -1833,18 +1892,18 @@
         "dayOfWeek": "Monday",
         "scheduleLabel": "Week 4 • Monday, Jan 18, 2027 • 7:45 AM CT",
         "format": "Carousel",
-        "topic": "Homeowners — Did You Know? A home inventory takes 15 minutes",
-        "hook": "DID YOU KNOW? A 15-minute home inventory can make a claim much easier.",
+        "topic": "Homeowners — Quick Tips: Do a home inventory in 15 minutes",
+        "hook": "QUICK TIPS: Do a home inventory in 15 minutes and make any claim easier.",
         "cta": "Comment \"INVENTORY\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #HomeInventory #HomeownersInsurance #RentersInsurance #BartlettTN",
-        "caption": "DID YOU KNOW? A simple home inventory can make an insurance claim faster and easier after a fire or theft.\n\nHow to do it in about 15 minutes:\n1. Walk room to room recording video on your phone.\n2. Open closets, drawers, and cabinets.\n3. Say brands and rough prices out loud.\n4. Snap photos of receipts and serial numbers.\n5. Save it to the cloud, not just your phone.\n\nComment \"INVENTORY\" and we will send you a checklist.\n\nLearn how personal property coverage works in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to make sure your belongings are covered for what they're worth? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee home and renters coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #HomeInventory #HomeownersInsurance #RentersInsurance #BartlettTN",
+        "caption": "QUICK TIPS: A simple home inventory can make an insurance claim faster and easier after a fire or theft.\n\nHow to do it in about 15 minutes:\n1. Walk room to room recording video on your phone.\n2. Open closets, drawers, and cabinets.\n3. Say brands and rough prices out loud.\n4. Snap photos of receipts and serial numbers.\n5. Save it to the cloud, not just your phone.\n\nComment \"INVENTORY\" and we will send you a checklist.\n\nLearn how personal property coverage works in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to make sure your belongings are covered for what they're worth? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee home and renters coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "7-Slide Carousel · 1080×1350 px (4:5) · PNG",
           "deliveryTone": "Informative and scannable. One idea per slide, real photos, bold short headlines.",
           "carouselStyle": {
             "concept": "\"Record Mode\": every slide looks like a phone camera screen (red REC dot, timer, frame corners) over a real room photo.",
-            "motif": "Phone camera UI frame + running timer that goes up each slide (00:03 → 15:00).",
+            "motif": "Phone camera UI frame + running timer that goes up each slide (00:03 → 15:00). Slide 1 carries a blue \"QUICK TIPS\" tag with a check icon.",
             "canva": [
               "Canva → Instagram Post (4:5). Build slide 1 and 2, then duplicate slide 2 for the rest so headline, counter and swipe pill stay in the same spot.",
               "Photos: real-world images from Pexels, Pixabay or Canva Pro (search terms are listed per slide). Add a navy overlay at 35–55% so white text stays readable.",
@@ -1857,7 +1916,7 @@
               "headline": "15-MINUTE INVENTORY",
               "background": "Real photo: living room through a phone screen (\"phone recording living room\")",
               "image": "REC dot + 00:00 timer.",
-              "text": "DID YOU KNOW? A 15-minute home inventory can speed up a claim.",
+              "text": "QUICK TIPS: A 15-minute home inventory can speed up a claim.",
               "layout": "Headline inside the camera frame.",
               "designNote": "White Playfair Display Bold 52pt."
             },
@@ -1916,8 +1975,10 @@
               "designNote": "White Playfair Display Bold 44pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Monday, Jan 18, 2027, 7:45 AM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Monday, Jan 18, 2027, 7:45 AM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 26,
@@ -2001,8 +2062,10 @@
             "Comment \"TEEN\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Monday, Jan 18, 2027, 6:00 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Monday, Jan 18, 2027, 6:00 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 27,
@@ -2012,20 +2075,20 @@
         "dayOfWeek": "Tuesday",
         "scheduleLabel": "Week 4 • Tuesday, Jan 19, 2027 • 7:30 AM CT",
         "format": "Blog Post",
-        "topic": "Auto — Comprehensive vs. Collision: What's the Difference? (Blog Post)",
-        "hook": "DID YOU KNOW? Comprehensive and collision cover very different things.",
+        "topic": "Auto — Quick Tips: Comprehensive vs. Collision in Plain English (Blog Post)",
+        "hook": "QUICK TIPS: How to tell comprehensive and collision apart in 30 seconds.",
         "cta": "Book a call",
         "complianceRequired": true,
-        "hashtags": "#AutoInsurance #CarInsuranceTips #BartlettTN #TennesseeDrivers",
-        "caption": "Blog Post: Comprehensive vs. Collision — What's the Difference?\n\nDID YOU KNOW? Hitting a deer is usually comprehensive, while hitting a pole is usually collision.\n\nOur new blog explains both in plain English, with real examples and when it may make sense to drop them on an older car.\n\nKeep our free guide, Beyond the Basics: Understanding Your Insurance Coverage, next to your declarations page.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check your comprehensive and collision deductibles? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nRead the full blog post on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #AutoInsurance #CarInsuranceTips #BartlettTN #TennesseeDrivers",
+        "caption": "Blog Post: Quick Tips to Tell Comprehensive and Collision Apart\n\nQUICK TIP: A crash with another car or object is usually collision. Theft, weather, fire, falling objects, and hitting an animal are usually comprehensive. So hitting a pole is collision, but hitting a deer is usually comprehensive.\n\nOur new blog explains both in plain English, with real examples and when it may make sense to drop them on an older car.\n\nKeep our free guide, Beyond the Basics: Understanding Your Insurance Coverage, next to your declarations page.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check your comprehensive and collision deductibles? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nRead the full blog post on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Blog Post (800–1,000 words) + Featured Image (1200×630 px) + share graphic",
           "deliveryTone": "Helpful and plain-spoken. Short sections, real examples, no jargon.",
           "blogPlan": {
-            "title": "Comprehensive vs. Collision Coverage: What's the Difference?",
+            "title": "Comprehensive vs. Collision: Quick Tips to Tell Them Apart",
             "featuredImage": "Real photo split: deer on a roadside (left) and a car dented against a pole (right). Navy center bar with 'Comprehensive vs. Collision' in white Playfair Display.",
             "sections": [
-              "Intro: Two words on every declarations page that most people can't explain.",
+              "Intro + Quick Tip box: Two words on every declarations page that most people can't explain. Rule of thumb: a crash with a car or object is usually collision; theft, weather, fire, falling objects and animals are usually comprehensive.",
               "Collision: damage to your car from hitting another vehicle or object, or rolling over.",
               "Comprehensive: theft, fire, hail, flood, falling objects, vandalism, hitting an animal.",
               "Real examples table: 8 situations and which coverage usually applies.",
@@ -2035,8 +2098,10 @@
               "CTA: Book a free, no-pressure coverage review with Michael Johnson. (901) 498-5001."
             ]
           },
-          "vaChecklist": "1) Submit the blog draft for compliance review. 2) Publish on the website with the featured image (1200×630). 3) Share the link on FB + IG for Tuesday, Jan 19, 2027, 7:30 AM CT with the teaser caption."
-        }
+          "vaChecklist": "1) Submit the blog draft for compliance review. 2) Publish on the website with the featured image (1200×630). 3) Share the link on FB + IG for Tuesday, Jan 19, 2027, 7:30 AM CT with the teaser caption.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 28,
@@ -2046,24 +2111,26 @@
         "dayOfWeek": "Tuesday",
         "scheduleLabel": "Week 4 • Tuesday, Jan 19, 2027 • 12:15 PM CT",
         "format": "Text Post",
-        "topic": "Renters — Myth: My roommate's renters insurance covers me",
-        "hook": "MYTH: My roommate's renters insurance covers me too. FACT: It usually covers only the people named on it.",
+        "topic": "Renters — Common Mistake: Counting on your roommate's renters insurance",
+        "hook": "COMMON MISTAKE: Thinking your roommate's renters policy covers your stuff.",
         "cta": "Comment \"ROOMMATE\"",
         "complianceRequired": true,
-        "hashtags": "#MythVsFact #RentersInsurance #Roommates #MemphisRentals #BartlettTN",
-        "caption": "MYTH: My roommate has renters insurance, so I'm covered too.\n\nFACT: A renters policy usually covers only the named insured and certain family members who live with them. Roommates are usually not included.\n\nIf there's a fire, your roommate's policy may pay for their things, not yours.\n\nEach roommate usually needs their own policy.\n\nComment \"ROOMMATE\" and we will get you a quote.\n\nSee who a renters policy protects in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nSharing a place? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nGet a renters quote on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #RentersInsurance #Roommates #MemphisRentals #BartlettTN",
+        "caption": "COMMON MISTAKE: Skipping renters insurance because your roommate has it.\n\nWhy it matters: a renters policy usually covers only the named insured and certain family members who live with them. Roommates are usually not included.\n\nIf there's a fire, your roommate's policy may pay for their things, not yours.\n\nEach roommate usually needs their own policy.\n\nComment \"ROOMMATE\" and we will get you a quote.\n\nSee who a renters policy protects in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nSharing a place? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nGet a renters quote on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: two roommates' sides of a shared apartment, two desks (\"shared apartment roommates\") — faces turned away or cropped.",
             "image": "Split line down the middle; one side has a gold shield, the other a gray outline shield.",
-            "text": "MYTH: 'My roommate's policy covers me.' FACT: 'Usually only the people named on it.'",
-            "textStyle": "Split MYTH / FACT layout: MYTH in white on navy, FACT in navy on white. Playfair Display Bold 40pt.",
+            "text": "MISTAKE: 'Counting on my roommate's policy.' DO THIS: 'Get your own. A policy usually covers only the people named on it.'",
+            "textStyle": "Split MISTAKE / DO THIS layout: MISTAKE in white on navy with an orange ✕ icon, DO THIS in navy on white with a green ✓ icon. Playfair Display Bold 40pt.",
             "designNote": "The two-shield split is the visual hook: covered vs. not covered."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Tuesday, Jan 19, 2027, 12:15 PM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Tuesday, Jan 19, 2027, 12:15 PM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 29,
@@ -2156,8 +2223,10 @@
               "designNote": "White Playfair Display Bold 42pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Tuesday, Jan 19, 2027, 7:30 PM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Tuesday, Jan 19, 2027, 7:30 PM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 30,
@@ -2167,12 +2236,12 @@
         "dayOfWeek": "Wednesday",
         "scheduleLabel": "Week 4 • Wednesday, Jan 20, 2027 • 8:00 AM CT",
         "format": "Reel",
-        "topic": "Home + Renters — Did You Know? Replacement cost vs. actual cash value on your belongings",
-        "hook": "DID YOU KNOW? Your 5-year-old TV might be paid at a used price unless you have replacement cost.",
+        "topic": "Home + Renters — Common Mistake: Not checking if your belongings are at replacement cost",
+        "hook": "COMMON MISTAKE: Not checking how your belongings are valued until after a claim.",
         "cta": "Comment \"VALUE\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #HomeownersInsurance #RentersInsurance #BartlettTN #InsuranceTips",
-        "caption": "DID YOU KNOW? How your belongings are valued makes a big difference after a claim.\n\nActual cash value pays what an item was worth at the time, after depreciation. Replacement cost pays what it costs to buy a similar new item, minus your deductible.\n\nA 5-year-old TV or couch can be worth a lot less than a new one.\n\nCheck which one your home or renters policy uses for personal property.\n\nComment \"VALUE\" and we will check yours.\n\nLearn how belongings are valued in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check how your belongings are valued? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee home and renters coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #HomeownersInsurance #RentersInsurance #BartlettTN #InsuranceTips",
+        "caption": "COMMON MISTAKE: Not checking how your belongings are valued until after a claim.\n\nActual cash value pays what an item was worth at the time, after depreciation. Replacement cost pays what it costs to buy a similar new item, minus your deductible.\n\nA 5-year-old TV or couch can be worth a lot less than a new one.\n\nCheck which one your home or renters policy uses for personal property.\n\nComment \"VALUE\" and we will check yours.\n\nLearn how belongings are valued in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to check how your belongings are valued? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee home and renters coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "With Face Reel · 9:16 vertical · 35 seconds",
           "faceStyle": "With Face",
@@ -2219,7 +2288,7 @@
             {
               "heading": "Main Message",
               "lines": [
-                "Did you know? It depends on one setting in your policy."
+                "The common mistake? Not checking one setting in your policy until it's too late."
               ]
             },
             {
@@ -2239,15 +2308,17 @@
             }
           ],
           "onScreenText": [
-            "DID YOU KNOW?",
+            "COMMON MISTAKE",
             "Actual Cash Value = used price",
             "Replacement Cost = new price",
             "Check your personal property coverage",
             "Comment \"VALUE\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Wednesday, Jan 20, 2027, 8:00 AM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Wednesday, Jan 20, 2027, 8:00 AM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 31,
@@ -2340,8 +2411,10 @@
               "designNote": "White Playfair Display Bold 42pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Wednesday, Jan 20, 2027, 4:30 PM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Wednesday, Jan 20, 2027, 4:30 PM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 32,
@@ -2367,8 +2440,10 @@
             "textStyle": "Gold \"DID YOU KNOW?\" tag top-left in Lato Black caps. Main white Playfair Display Bold 44pt; footnote Lato 14pt.",
             "designNote": "Warm, hopeful tone; keep the footnote readable."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Thursday, Jan 21, 2027, 9:00 AM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Thursday, Jan 21, 2027, 9:00 AM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 33,
@@ -2389,7 +2464,7 @@
           "faceStyle": "No Face",
           "faceNote": "No one on camera. Real-world stock footage + bold animated text. Audio: Michael records the script as a voiceover on his phone (quiet room, phone 6 inches from mouth), or the VA uses text + trending instrumental only.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A gold \"DID YOU KNOW?\" or \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
+          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
           "music": "Clean minimal beat with a 'buzzer' SFX on the myth line.",
           "shotList": [
             {
@@ -2452,8 +2527,10 @@
             "Comment \"MOLD\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Thursday, Jan 21, 2027, 5:30 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Thursday, Jan 21, 2027, 5:30 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 34,
@@ -2463,18 +2540,18 @@
         "dayOfWeek": "Friday",
         "scheduleLabel": "Week 4 • Friday, Jan 22, 2027 • 7:45 AM CT",
         "format": "Carousel",
-        "topic": "Business — Did You Know? 3 coverages small businesses ask about most",
-        "hook": "DID YOU KNOW? Most small businesses start with these 3 coverages.",
+        "topic": "Business — Quick Tips: 3 coverages to ask about when you run a small business",
+        "hook": "QUICK TIPS: 3 coverages to ask about if you run a small business.",
         "cta": "Comment \"BUSINESS\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #SmallBusiness #BusinessInsurance #BartlettTN #ShelbyCounty",
-        "caption": "DID YOU KNOW? Most small businesses start their insurance plan with three key coverages:\n\n1. General liability: injuries or property damage to others.\n2. Commercial property: your building, equipment, and inventory.\n3. Commercial auto: vehicles used for the business.\n\nWhat you need depends on your business, your space, and your contracts.\n\nComment \"BUSINESS\" and we will review your needs.\n\nLearn the coverage basics in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nOwn or starting a small business? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our business coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #SmallBusiness #BusinessInsurance #BartlettTN #ShelbyCounty",
+        "caption": "QUICK TIPS for small business owners. Start your insurance plan by asking about these three coverages:\n\n1. General liability: injuries or property damage to others.\n2. Commercial property: your building, equipment, and inventory.\n3. Commercial auto: vehicles used for the business.\n\nWhat you need depends on your business, your space, and your contracts.\n\nComment \"BUSINESS\" and we will review your needs.\n\nLearn the coverage basics in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nOwn or starting a small business? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our business coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "5-Slide Carousel · 1080×1350 px (4:5) · PNG",
           "deliveryTone": "Informative and scannable. One idea per slide, real photos, bold short headlines.",
           "carouselStyle": {
             "concept": "\"Open for Business\": real photos of local-style small businesses, one per coverage, with a gold 'OPEN' sign motif.",
-            "motif": "Hanging 'OPEN' sign graphic that flips to the coverage name on each slide.",
+            "motif": "Hanging 'OPEN' sign graphic that flips to the coverage name on each slide. Slide 1 carries a blue \"QUICK TIPS\" tag with a check icon.",
             "canva": [
               "Canva → Instagram Post (4:5). Build slide 1 and 2, then duplicate slide 2 for the rest so headline, counter and swipe pill stay in the same spot.",
               "Photos: real-world images from Pexels, Pixabay or Canva Pro (search terms are listed per slide). Add a navy overlay at 35–55% so white text stays readable.",
@@ -2487,7 +2564,7 @@
               "headline": "OPEN FOR BUSINESS",
               "background": "Real photo: small shop front with an 'Open' sign (\"small shop open sign\") 40% overlay",
               "image": "Gold hanging sign.",
-              "text": "DID YOU KNOW? 3 coverages most small businesses start with.",
+              "text": "QUICK TIPS: 3 coverages to ask about when you run a small business.",
               "layout": "Headline center; sign top.",
               "designNote": "White Playfair Display Bold 52pt."
             },
@@ -2528,8 +2605,10 @@
               "designNote": "White Playfair Display Bold 42pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Friday, Jan 22, 2027, 7:45 AM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Friday, Jan 22, 2027, 7:45 AM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 35,
@@ -2550,7 +2629,7 @@
           "faceStyle": "Minimal Face",
           "faceNote": "Michael never faces the camera fully: hands, over-the-shoulder, walking-away or silhouette shots, plus B-roll. His voice carries the script as a voiceover. Optional: a 1-second smile + wave at the very end.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Smooth match cuts between hands/B-roll shots. Text tracks onto real objects (e.g., label sticks to a pipe or a car door) using CapCut's motion tracking. Split-screen MYTH (left, desaturated) vs FACT (right, full color) wipe. Captions word-by-word.",
+          "motionStyle": "Smooth match cuts between hands/B-roll shots. Text tracks onto real objects (e.g., label sticks to a pipe or a car door) using CapCut's motion tracking. Split-screen wipe reveal: question (left, desaturated) vs answer (right, full color) with a \"DID YOU KNOW?\" tag. Captions word-by-word.",
           "music": "Rising cinematic beat (CapCut: \"epic short\").",
           "shotList": [
             {
@@ -2611,8 +2690,10 @@
             "Comment \"ANCHOR\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 22, 2027, 6:00 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 22, 2027, 6:00 PM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 36,
@@ -2622,12 +2703,12 @@
         "dayOfWeek": "Monday",
         "scheduleLabel": "Week 5 • Monday, Jan 25, 2027 • 7:30 AM CT",
         "format": "Reel",
-        "topic": "Auto — Did You Know? Uninsured motorist coverage protects YOU",
-        "hook": "DID YOU KNOW? Uninsured motorist coverage protects you when the other driver can't pay.",
+        "topic": "Auto — Common Mistake: Rejecting uninsured motorist coverage to save a few dollars",
+        "hook": "COMMON MISTAKE: Turning down uninsured motorist coverage to save a few dollars.",
         "cta": "Comment \"UM\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #UninsuredMotorist #AutoInsurance #TennesseeDrivers #BartlettTN",
-        "caption": "DID YOU KNOW? Uninsured motorist coverage helps pay for your injuries, and in some cases your car, when the at-fault driver has no insurance or not enough.\n\nIn Tennessee, insurers must offer it, and you can only turn it down in writing.\n\nIf you rejected it years ago to save a few dollars, it may be worth another look.\n\nComment \"UM\" and we will check if you have it.\n\nLearn how uninsured motorist coverage works in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nNot sure if you signed it away? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #UninsuredMotorist #AutoInsurance #TennesseeDrivers #BartlettTN",
+        "caption": "COMMON MISTAKE: Turning down uninsured motorist coverage to save a few dollars.\n\nUninsured motorist coverage helps pay for your injuries, and in some cases your car, when the at-fault driver has no insurance or not enough.\n\nIn Tennessee, insurers must offer it, and you can only turn it down in writing.\n\nIf you rejected it years ago to save a few dollars, it may be worth another look.\n\nComment \"UM\" and we will check if you have it.\n\nLearn how uninsured motorist coverage works in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nNot sure if you signed it away? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "With Face Reel · 9:16 vertical · 35 seconds",
           "faceStyle": "With Face",
@@ -2671,7 +2752,7 @@
             {
               "heading": "Main Message",
               "lines": [
-                "Did you know? Uninsured motorist coverage helps pay for your injuries, and in some cases your car."
+                "A common mistake is turning down uninsured motorist coverage. It helps pay for your injuries, and in some cases your car."
               ]
             },
             {
@@ -2691,15 +2772,17 @@
             }
           ],
           "onScreenText": [
-            "DID YOU KNOW?",
+            "COMMON MISTAKE",
             "Other driver uninsured?",
             "UM protects YOU",
             "TN: must be offered • rejected only in writing",
             "Comment \"UM\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Monday, Jan 25, 2027, 7:30 AM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Monday, Jan 25, 2027, 7:30 AM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 37,
@@ -2725,8 +2808,10 @@
             "textStyle": "Split MYTH / FACT layout: MYTH in white on navy, FACT in navy on white. Playfair Display Bold 38pt.",
             "designNote": "Two-shield graphic makes the difference obvious."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Monday, Jan 25, 2027, 12:15 PM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Monday, Jan 25, 2027, 12:15 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 38,
@@ -2810,8 +2895,10 @@
               "designNote": "Navy Playfair Display Bold 40pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Tuesday, Jan 26, 2027, 8:00 AM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Tuesday, Jan 26, 2027, 8:00 AM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 39,
@@ -2821,17 +2908,17 @@
         "dayOfWeek": "Tuesday",
         "scheduleLabel": "Week 5 • Tuesday, Jan 26, 2027 • 4:30 PM CT",
         "format": "Blog Post",
-        "topic": "Boat, RV & ATV — Winter Storage Insurance Tips (Blog Post)",
-        "hook": "DID YOU KNOW? Your weekend toys can still be damaged or stolen in winter storage.",
+        "topic": "Boat, RV & ATV — Quick Tips: Winter Storage Insurance (Blog Post)",
+        "hook": "QUICK TIPS: Store your boat, RV, or ATV this winter without losing protection.",
         "cta": "Book a call",
         "complianceRequired": true,
-        "hashtags": "#BoatInsurance #RVInsurance #ATVInsurance #WinterStorage #BartlettTN",
-        "caption": "Blog Post: Winter Storage Insurance Tips for Boats, RVs, and ATVs\n\nDID YOU KNOW? Theft, fire, storms, and rodents don't take the winter off.\n\nOur new blog covers how to store your weekend toys, what coverage to keep while they're parked, and what to check before spring.\n\nPair the blog with our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nParking your boat, RV, or ATV for the season? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nRead the full blog post on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #BoatInsurance #RVInsurance #ATVInsurance #WinterStorage #BartlettTN",
+        "caption": "Blog Post: Winter Storage Quick Tips for Boats, RVs, and ATVs\n\nQUICK TIPS: Theft, fire, storms, and rodents don't take the winter off, so your coverage shouldn't either.\n\nOur new blog covers how to store your weekend toys, what coverage to keep while they're parked, and what to check before spring.\n\nPair the blog with our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nParking your boat, RV, or ATV for the season? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nRead the full blog post on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Blog Post (800–1,000 words) + Featured Image (1200×630 px) + share graphic",
           "deliveryTone": "Helpful and plain-spoken. Short sections, real examples, no jargon.",
           "blogPlan": {
-            "title": "Winter Storage Insurance Tips for Boats, RVs, and ATVs",
+            "title": "Winter Storage Quick Tips: Insurance for Boats, RVs, and ATVs",
             "featuredImage": "Real photo collage: covered boat, RV under a carport, ATV in a garage. Navy band with the title in white Playfair Display.",
             "sections": [
               "Intro: Parked isn't the same as protected.",
@@ -2844,8 +2931,10 @@
               "CTA: Book a free, no-pressure coverage review with Michael Johnson. (901) 498-5001."
             ]
           },
-          "vaChecklist": "1) Submit the blog draft for compliance review. 2) Publish on the website with the featured image (1200×630). 3) Share the link on FB + IG for Tuesday, Jan 26, 2027, 4:30 PM CT with the teaser caption."
-        }
+          "vaChecklist": "1) Submit the blog draft for compliance review. 2) Publish on the website with the featured image (1200×630). 3) Share the link on FB + IG for Tuesday, Jan 26, 2027, 4:30 PM CT with the teaser caption.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 40,
@@ -2855,24 +2944,26 @@
         "dayOfWeek": "Tuesday",
         "scheduleLabel": "Week 5 • Tuesday, Jan 26, 2027 • 7:30 PM CT",
         "format": "Text Post",
-        "topic": "Auto — Myth: I don't need to update my car insurance when I move",
-        "hook": "MYTH: Moving doesn't change my car insurance. FACT: Where your car is kept is part of your rate.",
+        "topic": "Auto — Common Mistake: Not updating your car insurance when you move",
+        "hook": "COMMON MISTAKE: Moving and never updating your car insurance address.",
         "cta": "Comment \"MOVED\"",
         "complianceRequired": true,
-        "hashtags": "#MythVsFact #MovingTips #AutoInsurance #NewHome #BartlettTN",
-        "caption": "MYTH: I don't need to tell my insurance company when I move.\n\nFACT: The address where your car is usually parked overnight is one of the things used to set your auto rate.\n\nOld information on your policy can cause problems when you file a claim. Your rate could also go down at the new address.\n\nThe same goes for big changes in how you drive, like a new commute or working from home.\n\nMoved recently? Comment \"MOVED\" and we will update your policy with you.\n\nLearn what goes into your auto rate in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nJust moved or changed jobs? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #MovingTips #AutoInsurance #NewHome #BartlettTN",
+        "caption": "COMMON MISTAKE: Moving and not telling your insurance company.\n\nWhy it matters: the address where your car is usually parked overnight is one of the things used to set your auto rate.\n\nOld information on your policy can cause problems when you file a claim. Your rate could also go down at the new address.\n\nThe same goes for big changes in how you drive, like a new commute or working from home.\n\nMoved recently? Comment \"MOVED\" and we will update your policy with you.\n\nLearn what goes into your auto rate in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nJust moved or changed jobs? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
           "graphicSpec": {
             "background": "Real photo: moving boxes stacked next to a car in a driveway (\"moving boxes car driveway\"). No license plate visible.",
             "image": "Gold map-pin icon over the new house with the label 'New address = update your policy'.",
-            "text": "MYTH: 'Moving doesn't change my car insurance.' FACT: 'Where your car is kept is part of your rate. Update it.'",
-            "textStyle": "Split MYTH / FACT layout: MYTH in white on navy, FACT in navy on white. Playfair Display Bold 38pt; pin label in Lato Black caps.",
+            "text": "MISTAKE: 'Moving and not updating my policy.' DO THIS: 'Update your address. Where your car is kept is part of your rate.'",
+            "textStyle": "Split MISTAKE / DO THIS layout: MISTAKE in white on navy with an orange ✕ icon, DO THIS in navy on white with a green ✓ icon. Playfair Display Bold 38pt; pin label in Lato Black caps.",
             "designNote": "Crop out or blur any license plate in the photo."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Tuesday, Jan 26, 2027, 7:30 PM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Tuesday, Jan 26, 2027, 7:30 PM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 41,
@@ -2882,18 +2973,18 @@
         "dayOfWeek": "Wednesday",
         "scheduleLabel": "Week 5 • Wednesday, Jan 27, 2027 • 9:00 AM CT",
         "format": "Reel",
-        "topic": "Auto — Did You Know? Roadside and rental reimbursement are add-ons",
-        "hook": "DID YOU KNOW? Roadside help and rental car coverage usually aren't automatic.",
+        "topic": "Auto — Common Mistake: Assuming roadside and rental coverage are automatic",
+        "hook": "COMMON MISTAKE: Assuming roadside help and rental coverage come with every policy.",
         "cta": "Comment \"ROADSIDE\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #RoadsideAssistance #AutoInsurance #BartlettTN #TennesseeDrivers",
-        "caption": "DID YOU KNOW? Roadside assistance and rental reimbursement are usually optional add-ons, not automatic.\n\nRoadside can help with towing, jump-starts, flat tires, and lockouts. Rental reimbursement can help pay for a rental while your car is being repaired after a covered claim.\n\nThey're often a small added cost, and they matter most on a cold January morning.\n\nComment \"ROADSIDE\" and we will check if you have them.\n\nLearn which add-ons are worth a look in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to add roadside or rental coverage? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #RoadsideAssistance #AutoInsurance #BartlettTN #TennesseeDrivers",
+        "caption": "COMMON MISTAKE: Assuming roadside assistance and rental reimbursement come with every policy. They're usually optional add-ons.\n\nRoadside can help with towing, jump-starts, flat tires, and lockouts. Rental reimbursement can help pay for a rental while your car is being repaired after a covered claim.\n\nThey're often a small added cost, and they matter most on a cold January morning.\n\nComment \"ROADSIDE\" and we will check if you have them.\n\nLearn which add-ons are worth a look in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant to add roadside or rental coverage? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "No Face Reel · 9:16 vertical · 25 seconds",
           "faceStyle": "No Face",
           "faceNote": "No one on camera. Real-world stock footage + bold animated text. Audio: Michael records the script as a voiceover on his phone (quiet room, phone 6 inches from mouth), or the VA uses text + trending instrumental only.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A gold \"DID YOU KNOW?\" or \"MYTH / FACT\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
+          "motionStyle": "Kinetic typography: each key word pops in (scale 90%→100%, 0.2s) on top of the footage. Speed-ramp transitions between clips. A \"COMMON MISTAKE\" sticker slides in during the first 1.5 seconds. Auto-captions in Lato Bold, white with navy box.",
           "music": "Funky upbeat (CapCut: \"funk short\"), record-scratch SFX on 'Now what?'.",
           "shotList": [
             {
@@ -2929,7 +3020,7 @@
             {
               "heading": "Main Message",
               "lines": [
-                "Did you know? Roadside help and rental car coverage usually aren't automatic."
+                "Common mistake: assuming roadside help and rental car coverage are automatic. They usually aren't."
               ]
             },
             {
@@ -2948,15 +3039,17 @@
             }
           ],
           "onScreenText": [
-            "DID YOU KNOW?",
+            "COMMON MISTAKE",
             "Roadside = add-on",
             "Tow • Jump • Flat • Lockout",
             "Rental reimbursement = add-on",
             "Comment \"ROADSIDE\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Wednesday, Jan 27, 2027, 9:00 AM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Wednesday, Jan 27, 2027, 9:00 AM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 42,
@@ -2982,8 +3075,10 @@
             "textStyle": "Split MYTH / FACT layout: MYTH in white on navy, FACT in navy on white. Playfair Display Bold 40pt.",
             "designNote": "Positive, encouraging photo."
           },
-          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Wednesday, Jan 27, 2027, 5:30 PM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review. 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Wednesday, Jan 27, 2027, 5:30 PM CT.",
+          "styleNote": "MYTH vs. FACT style: state the myth, then correct it plainly. Visual signature: split layout, MYTH on navy (white text), FACT on white (navy text), blue FACT tag."
+        },
+        "contentStyle": "Myth vs. Fact"
       },
       {
         "day": 43,
@@ -2993,18 +3088,18 @@
         "dayOfWeek": "Thursday",
         "scheduleLabel": "Week 5 • Thursday, Jan 28, 2027 • 7:45 AM CT",
         "format": "Carousel",
-        "topic": "Home + Renters + Auto — Did You Know? How to choose your deductible",
-        "hook": "DID YOU KNOW? Your deductible choice can change both your price and your stress level.",
+        "topic": "Home + Renters + Auto — Quick Tips: How to choose your deductible",
+        "hook": "QUICK TIPS: 3 rules for picking the right deductible.",
         "cta": "Comment \"DEDUCTIBLE\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #Deductible #InsuranceTips #BartlettTN #HomeAndAuto",
-        "caption": "DID YOU KNOW? A higher deductible usually means a lower premium, and a lower deductible usually means a higher premium.\n\nThe right choice comes down to one question: could you pay that deductible tomorrow without stress?\n\nThree quick rules:\n1. Match your deductible to your emergency fund.\n2. Check if your policy has a separate wind or hail deductible.\n3. Review it every year as your savings change.\n\nComment \"DEDUCTIBLE\" and we will help you pick the right one.\n\nLearn how deductibles work in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to compare deductible options for you? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our coverage options on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #Deductible #InsuranceTips #BartlettTN #HomeAndAuto",
+        "caption": "QUICK TIPS for choosing a deductible. A higher deductible usually means a lower premium, and a lower deductible usually means a higher premium.\n\nThe right choice comes down to one question: could you pay that deductible tomorrow without stress?\n\nThree quick rules:\n1. Match your deductible to your emergency fund.\n2. Check if your policy has a separate wind or hail deductible.\n3. Review it every year as your savings change.\n\nComment \"DEDUCTIBLE\" and we will help you pick the right one.\n\nLearn how deductibles work in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nWant Michael to compare deductible options for you? Book a free, no-pressure coverage review.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee our coverage options on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "6-Slide Carousel · 1080×1350 px (4:5) · PNG",
           "deliveryTone": "Informative and scannable. One idea per slide, real photos, bold short headlines.",
           "carouselStyle": {
             "concept": "\"The Balance\": a seesaw/scale motif on real photos showing premium vs. deductible tipping each way.",
-            "motif": "Gold balance-scale icon that tips left or right per slide.",
+            "motif": "Gold balance-scale icon that tips left or right per slide. Slide 1 carries a blue \"QUICK TIPS\" tag with a check icon.",
             "canva": [
               "Canva → Instagram Post (4:5). Build slide 1 and 2, then duplicate slide 2 for the rest so headline, counter and swipe pill stay in the same spot.",
               "Photos: real-world images from Pexels, Pixabay or Canva Pro (search terms are listed per slide). Add a navy overlay at 35–55% so white text stays readable.",
@@ -3017,7 +3112,7 @@
               "headline": "THE DEDUCTIBLE BALANCE",
               "background": "Real photo: piggy bank and house keys on a table (\"piggy bank keys\") 40% overlay",
               "image": "Gold scale, level.",
-              "text": "DID YOU KNOW? Your deductible changes your price and your stress level.",
+              "text": "QUICK TIPS: 3 rules for choosing a deductible that fits your budget.",
               "layout": "Headline center.",
               "designNote": "White Playfair Display Bold 52pt."
             },
@@ -3067,8 +3162,10 @@
               "designNote": "Navy Playfair Display Bold 42pt. Logo + (901) 498-5001. No swipe pill."
             }
           ],
-          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Thursday, Jan 28, 2027, 7:45 AM CT."
-        }
+          "vaChecklist": "1) Submit slide text + caption for compliance review. 2) Pull the real photos listed per slide and build in Canva (4:5). 3) Export PNGs and schedule as one multi-photo post on FB + IG for Thursday, Jan 28, 2027, 7:45 AM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       },
       {
         "day": 44,
@@ -3078,18 +3175,18 @@
         "dayOfWeek": "Thursday",
         "scheduleLabel": "Week 5 • Thursday, Jan 28, 2027 • 6:00 PM CT",
         "format": "Reel",
-        "topic": "Auto — Did You Know? Gap insurance covers what you still owe",
-        "hook": "DID YOU KNOW? If your financed car is totaled, insurance may pay less than you owe.",
+        "topic": "Auto — Common Mistake: Skipping gap coverage on a new car loan",
+        "hook": "COMMON MISTAKE: Skipping gap coverage when you owe more than the car is worth.",
         "cta": "Comment \"GAP\"",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #GapInsurance #AutoInsurance #NewCar #BartlettTN",
-        "caption": "DID YOU KNOW? If your financed or leased car is totaled, your insurance usually pays the car's actual cash value, which can be less than what you still owe on the loan.\n\nGap coverage can help pay the difference.\n\nIt matters most in the first few years of a loan, with a small down payment, or with a long loan term.\n\nComment \"GAP\" and we will check if you need it.\n\nLearn how a total loss is paid in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nJust bought or financed a car? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#CommonMistakes #GapInsurance #AutoInsurance #NewCar #BartlettTN",
+        "caption": "COMMON MISTAKE: Skipping gap coverage on a new loan or lease.\n\nIf your financed or leased car is totaled, your insurance usually pays the car's actual cash value, which can be less than what you still owe on the loan.\n\nGap coverage can help pay the difference.\n\nIt matters most in the first few years of a loan, with a small down payment, or with a long loan term.\n\nComment \"GAP\" and we will check if you need it.\n\nLearn how a total loss is paid in our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nJust bought or financed a car? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nExplore auto coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Minimal Face Reel · 9:16 vertical · 30 seconds",
           "faceStyle": "Minimal Face",
           "faceNote": "Michael never faces the camera fully: hands, over-the-shoulder, walking-away or silhouette shots, plus B-roll. His voice carries the script as a voiceover. Optional: a 1-second smile + wave at the very end.",
           "deliveryTone": "Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.",
-          "motionStyle": "Smooth match cuts between hands/B-roll shots. Text tracks onto real objects (e.g., label sticks to a pipe or a car door) using CapCut's motion tracking. Split-screen MYTH (left, desaturated) vs FACT (right, full color) wipe. Captions word-by-word.",
+          "motionStyle": "Smooth match cuts between hands/B-roll shots. Text tracks onto real objects (e.g., label sticks to a pipe or a car door) using CapCut's motion tracking. Split-screen MISTAKE (left, desaturated, orange ✕) vs DO THIS (right, full color, green ✓) wipe. Captions word-by-word.",
           "music": "Modern minimal beat with a 'whoosh' as the gap bar appears.",
           "shotList": [
             {
@@ -3126,7 +3223,7 @@
             {
               "heading": "Main Message",
               "lines": [
-                "Did you know? Insurance usually pays the car's value, not your loan balance."
+                "The mistake? Assuming insurance pays off your loan. It usually pays the car's value, not your loan balance."
               ]
             },
             {
@@ -3144,15 +3241,17 @@
             }
           ],
           "onScreenText": [
-            "DID YOU KNOW?",
+            "COMMON MISTAKE",
             "Car value < loan balance",
             "That's the GAP",
             "Gap coverage can pay the difference",
             "Comment \"GAP\"",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Thursday, Jan 28, 2027, 6:00 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (stock clips + hands/back-view shots + voiceover). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Thursday, Jan 28, 2027, 6:00 PM CT.",
+          "styleNote": "COMMON MISTAKES style: name the mistake, say why it costs people, then show what to do instead. Visual signature: alert-orange (#B4532A) \"COMMON MISTAKE\" tag with an ✕ icon, then a green ✓ \"DO THIS\" fix."
+        },
+        "contentStyle": "Common Mistakes"
       },
       {
         "day": 45,
@@ -3162,12 +3261,12 @@
         "dayOfWeek": "Friday",
         "scheduleLabel": "Week 5 • Friday, Jan 29, 2027 • 7:30 AM CT",
         "format": "Text Post",
-        "topic": "Wrap-Up — Which 'Did You Know?' surprised you most?",
-        "hook": "January's Did You Know? series is a wrap. Which fact surprised you most?",
+        "topic": "Wrap-Up — Which tip, myth, or mistake surprised you most?",
+        "hook": "January wrap-up: which tip, myth, or mistake surprised you most?",
         "cta": "Comment your answer",
         "complianceRequired": false,
-        "hashtags": "#DidYouKnow #MythVsFact #AskAnAgent #BartlettTN #TheJohnsonAgency",
-        "caption": "That's a wrap on January's Did You Know? series.\n\nWe covered frozen pipes, ice storms, teen drivers, renters, life insurance, mobile homes, boats, RVs, ATVs, and small businesses.\n\nWhich fact surprised you most? Or what should we cover in February?\n\nComment below. We read every one.\n\nMissed a post? Our free guide, Beyond the Basics: Understanding Your Insurance Coverage, covers the basics in one place.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nHave a question that won't fit in a comment? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee all our auto, home, life, and business coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#DidYouKnow #DidYouKnow #AskAnAgent #BartlettTN #TheJohnsonAgency",
+        "caption": "That's a wrap on January: Did You Know?, Myth vs. Fact, Quick Tips, and Common Mistakes.\n\nWe covered frozen pipes, ice storms, teen drivers, renters, life insurance, mobile homes, boats, RVs, ATVs, and small businesses.\n\nWhich tip, myth, or mistake surprised you most? Or what should we cover in February?\n\nComment below. We read every one.\n\nMissed a post? Our free guide, Beyond the Basics: Understanding Your Insurance Coverage, covers the basics in one place.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nHave a question that won't fit in a comment? Book a free, no-pressure coverage review with Michael.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nSee all our auto, home, life, and business coverage on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "Single Graphic + Text Post · 1080×1350 px (4:5)",
           "deliveryTone": "Informative. The graphic carries the fact; the caption explains it.",
@@ -3178,8 +3277,10 @@
             "textStyle": "White Playfair Display Bold 52pt; sub Lato 28pt.",
             "designNote": "Celebratory but clean."
           },
-          "vaChecklist": "1) Submit copy for compliance review (optional for this post). 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Friday, Jan 29, 2027, 7:30 AM CT."
-        }
+          "vaChecklist": "1) Submit copy for compliance review (optional for this post). 2) Build the graphic in Canva (4:5) with the real photo listed. 3) Schedule on FB + IG for Friday, Jan 29, 2027, 7:30 AM CT.",
+          "styleNote": "DID YOU KNOW? style: lead with one surprising, true fact. Visual signature: gold \"DID YOU KNOW?\" tag/sticker, navy text panel."
+        },
+        "contentStyle": "Did You Know?"
       },
       {
         "day": 46,
@@ -3189,12 +3290,12 @@
         "dayOfWeek": "Friday",
         "scheduleLabel": "Week 5 • Friday, Jan 29, 2027 • 12:15 PM CT",
         "format": "Reel",
-        "topic": "Booking — Did You Know? A coverage review is free and takes about 15 minutes",
-        "hook": "DID YOU KNOW? A coverage review with us is free, and it takes about 15 minutes.",
+        "topic": "Booking — Quick Tip: Review your coverage once a year (free, about 15 minutes)",
+        "hook": "QUICK TIP: Review your coverage once a year. Ours is free and takes about 15 minutes.",
         "cta": "Book a review",
         "complianceRequired": true,
-        "hashtags": "#DidYouKnow #CoverageReview #TheJohnsonAgency #BartlettTN #InsuranceTips",
-        "caption": "DID YOU KNOW? A coverage review with The Johnson Agency is free and usually takes about 15 minutes.\n\nHere's what happens:\n1. We look at what you have now.\n2. We point out any gaps or overlaps.\n3. You decide what, if anything, to change.\n\nNo pressure. If you're already in a good spot, we'll tell you.\n\nWant to prep first? Read our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nReady? Book your free, no-pressure coverage review with Michael now.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn more about us on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
+        "hashtags": "#QuickTips #CoverageReview #TheJohnsonAgency #BartlettTN #InsuranceTips",
+        "caption": "QUICK TIP: Review your insurance once a year. A coverage review with The Johnson Agency is free and usually takes about 15 minutes.\n\nHere's what happens:\n1. We look at what you have now.\n2. We point out any gaps or overlaps.\n3. You decide what, if anything, to change.\n\nNo pressure. If you're already in a good spot, we'll tell you.\n\nWant to prep first? Read our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nReady? Book your free, no-pressure coverage review with Michael now.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn more about us on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency",
         "guide": {
           "mediaType": "With Face Reel · 9:16 vertical · 30 seconds",
           "faceStyle": "With Face",
@@ -3236,7 +3337,7 @@
             {
               "heading": "Main Message",
               "lines": [
-                "Did you know? Ours is free, and it takes about 15 minutes."
+                "Quick tip: do one once a year. Ours is free, and it takes about 15 minutes."
               ]
             },
             {
@@ -3257,7 +3358,7 @@
             }
           ],
           "onScreenText": [
-            "DID YOU KNOW?",
+            "QUICK TIP",
             "Free • About 15 minutes",
             "1 What you have",
             "2 Gaps or overlaps",
@@ -3265,8 +3366,10 @@
             "Link in caption to book",
             "The Johnson Agency • (901) 498-5001"
           ],
-          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 29, 2027, 12:15 PM CT."
-        }
+          "vaChecklist": "1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 29, 2027, 12:15 PM CT.",
+          "styleNote": "QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide."
+        },
+        "contentStyle": "Quick Tips"
       }
     ];
 
@@ -3328,6 +3431,7 @@
       search: '',
       week: 'all',
       format: 'all',
+      style: 'all',
       status: 'all'
     };
     let expandedDays = new Set([1]);
@@ -3614,6 +3718,11 @@
       renderPosts();
     }
 
+    function setStyleFilter(val) {
+      filters.style = val;
+      renderPosts();
+    }
+
     function setStatusFilter(val) {
       filters.status = val;
       renderPosts();
@@ -3641,11 +3750,12 @@
     }
 
     function resetAllFilters() {
-      filters = { search: '', week: 'all', format: 'all', status: 'all' };
+      filters = { search: '', week: 'all', format: 'all', style: 'all', status: 'all' };
       document.getElementById('search-input').value = '';
       document.getElementById('clear-search-btn').classList.add('hidden');
       document.getElementById('week-filter').value = 'all';
       document.getElementById('format-filter').value = 'all';
+      document.getElementById('style-filter').value = 'all';
       document.getElementById('status-filter').value = 'all';
       renderPosts();
     }
@@ -3657,6 +3767,7 @@
 
         if (filters.week !== 'all' && String(post.week) !== String(filters.week)) return false;
         if (filters.format !== 'all' && post.format !== filters.format) return false;
+        if (filters.style !== 'all' && post.contentStyle !== filters.style) return false;
 
         if (filters.status === 'pending_post' && !st.pending_post) return false;
         if (filters.status === 'scheduled' && !st.scheduled) return false;
@@ -3666,7 +3777,7 @@
 
         if (q) {
           const hay = [
-            `post ${post.day}`, post.date, post.dayOfWeek, post.scheduleLabel, post.guide.faceStyle || '',
+            `post ${post.day}`, post.date, post.dayOfWeek, post.scheduleLabel, post.guide.faceStyle || '', post.contentStyle,
             post.format, post.topic, post.hook, post.caption,
             post.cta, post.hashtags, post.guide.mediaType, post.guide.visualBreakdown || '', post.guide.videoTitle || '',
             st.notes || '', st.leads || '',
@@ -3764,6 +3875,20 @@
         .replace(/"/g, '&quot;');
     }
 
+    // One look per content style so the feed doesn't feel repetitive
+    const STYLE_LOOK = {
+      'Did You Know?':   { icon: '💡', cls: 'bg-agency-gold text-agency-navy' },
+      'Myth vs. Fact':   { icon: '⚖️', cls: 'bg-white text-agency-navy border border-agency-navy' },
+      'Quick Tips':      { icon: '✅', cls: 'bg-agency-blue text-white' },
+      'Common Mistakes': { icon: '⛔', cls: 'bg-agency-alert text-white' }
+    };
+
+    function styleBadge(style) {
+      const s = STYLE_LOOK[style];
+      if (!s) return '';
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-black tracking-widest ${s.cls}">${s.icon} ${escapeHtml(style.toUpperCase())}</span>`;
+    }
+
     const FORMAT_ICON = { 'Reel': '🎬', 'Carousel': '🎠', 'Text Post': '📝', 'Blog Post': '✍️' };
 
     function postTime(p) { return (p.scheduleLabel.split('•').pop() || '').trim(); }
@@ -3783,7 +3908,7 @@
         return `<li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg px-3 py-2 ${me ? 'bg-agency-navy text-white' : 'bg-white border border-agency-line'}">
             <span class="text-xs font-black tracking-wider ${me ? 'text-agency-gold' : 'text-agency-goldink'}">${i + 1} of ${same.length}</span>
             <span class="text-sm font-bold w-24 whitespace-nowrap">${escapeHtml(postTime(p))}</span>
-            <span class="text-sm font-bold">${FORMAT_ICON[p.format] || ''} ${escapeHtml(p.format)}${p.guide.faceStyle ? ' · ' + escapeHtml(p.guide.faceStyle) : ''}</span>
+            <span class="text-sm font-bold">${FORMAT_ICON[p.format] || ''} ${escapeHtml(p.format)}${p.guide.faceStyle ? ' · ' + escapeHtml(p.guide.faceStyle) : ''} · ${(STYLE_LOOK[p.contentStyle] || {}).icon || ''} ${escapeHtml(p.contentStyle || '')}</span>
             <span class="text-sm flex-1 min-w-[12rem] ${me ? 'text-white/90' : 'text-slate-700'}">${escapeHtml(p.topic)}</span>
             ${me ? '<span class="text-[11px] font-black tracking-widest text-agency-gold">YOU ARE HERE</span>'
                  : `<span class="text-xs">${status}</span><button onclick="openPost(${p.day})" class="text-xs font-bold text-agency-blue hover:underline cursor-pointer">Open guide →</button>`}
@@ -3872,6 +3997,7 @@
                     POST ${post.day} • ${shortDate(post).toUpperCase()}
                   </span>
                   ${formatBadge(post.format)}
+                  ${styleBadge(post.contentStyle)}
                   <span class="text-xs font-bold text-agency-steel">${escapeHtml(post.scheduleLabel)}</span>
                   ${complianceBadge}
                 </div>
@@ -3969,6 +4095,7 @@
                       <div class="bg-white border border-agency-line rounded-lg p-4 space-y-1">
                         <span class="eyebrow text-agency-blue">2. Approach & Tone</span>
                         <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(post.guide.deliveryTone)}</p>
+                        ${post.guide.styleNote ? `<div class="pt-2">${styleBadge(post.contentStyle)}<p class="text-sm text-slate-700 leading-relaxed mt-1.5">${escapeHtml(post.guide.styleNote)}</p></div>` : ''}
                       </div>
                       ${post.guide.visualBreakdown ? `
                       <div class="bg-white border border-agency-line rounded-lg p-4 space-y-1 md:col-span-2">
@@ -4151,14 +4278,14 @@
     // =========================================================================
     function exportCSV() {
       const headers = [
-        'Post #', 'Date', 'Day of Week', 'Schedule', 'Format', 'Face Style', 'Topic', 'Hook', 'CTA',
+        'Post #', 'Date', 'Day of Week', 'Schedule', 'Format', 'Content Style', 'Face Style', 'Topic', 'Hook', 'CTA',
         'Pending Post', 'Scheduled / Ready', 'Posted Live',
         'Compliance Required', 'Compliance Approved', 'Notes', 'Leads', 'Links'
       ];
       const rows = INITIAL_POSTS.map(p => {
         const st = appState.posts[p.day] || defaultPostState();
         return [
-          p.day, p.date, p.dayOfWeek, p.scheduleLabel, p.format, p.guide.faceStyle || '', p.topic, p.hook, p.cta,
+          p.day, p.date, p.dayOfWeek, p.scheduleLabel, p.format, p.contentStyle, p.guide.faceStyle || '', p.topic, p.hook, p.cta,
           st.pending_post ? 'Yes' : 'No',
           st.scheduled ? 'Yes' : 'No',
           st.posted ? 'Yes' : 'No',
