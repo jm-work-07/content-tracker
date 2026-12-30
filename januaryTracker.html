@@ -191,6 +191,8 @@ const POSTS_DATA=[
 {"day":46,"date":"2027-01-29","slot":"B","week":5,"dayOfWeek":"Friday","scheduleLabel":"Week 5 • Friday, Jan 29, 2027 • 12:15 PM CT","format":"Reel","topic":"Booking — Quick Tip: Review your coverage once a year (free, about 15 minutes)","hook":"QUICK TIP: Review your coverage once a year. Ours is free and takes about 15 minutes.","cta":"Book a review","complianceRequired":true,"hashtags":"#QuickTips #CoverageReview #TheJohnsonAgency #BartlettTN #InsuranceTips","caption":"QUICK TIP: Review your insurance once a year. A coverage review with The Johnson Agency is free and usually takes about 15 minutes.\n\nHere's what happens:\n1. We look at what you have now.\n2. We point out any gaps or overlaps.\n3. You decide what, if anything, to change.\n\nNo pressure. If you're already in a good spot, we'll tell you.\n\nWant to prep first? Read our free guide, Beyond the Basics: Understanding Your Insurance Coverage.\n📘 https://thejohnsonagency.online/lead-magnet-page\n\nReady? Book your free, no-pressure coverage review with Michael now.\n📅 https://api.leadconnectorhq.com/widget/bookings/the-johnson-agency-insurance-c\n\nLearn more about us on The Johnson Agency's official website.\n🌐 https://thejohnsonagency.online/the-johnson-agency","guide":{"mediaType":"With Face Reel · 9:16 vertical · about 40 seconds","faceStyle":"With Face","faceNote":"Michael on camera for the Hook and the Call to Action (eye level, window light, phone on a tripod). Cut to real-world B-roll for the middle so his face is on screen less than half the time.","deliveryTone":"Informative and direct. Lead with the surprising fact, explain it in plain words, end with one clear action.","motionStyle":"Punch-in zoom (100%→115%) on key lines while Michael talks. Whip-pan or swipe transitions to B-roll. Highlight-box captions (word turns gold as it is spoken). Lower-third name tag on first appearance: \"Michael Johnson · The Johnson Agency\".","music":"Friendly acoustic (CapCut: \"friendly acoustic\").","shotList":[{"scene":"Michael on camera at his desk, welcoming (hook)","search":"film: Michael at desk"},{"scene":"Coffee being poured into two mugs","search":"pouring coffee two mugs"},{"scene":"Hands flipping through a policy folder","search":"hands folder documents"},{"scene":"Clock on wall (15 minutes)","search":"wall clock office"},{"scene":"Michael on camera (CTA)","search":"film: Michael close-up, smiling"}],"stockSource":"Pexels or Pixabay (free for commercial use) or Canva Pro stock. Avoid clips with visible brand logos, license plates or recognizable faces in distress.","videoTitle":"What Happens in a Free Coverage Review?","scriptSections":[{"heading":"Hook","lines":["Ever wonder what actually happens during an insurance coverage review?"]},{"heading":"Main Message","lines":["A coverage review is a chance to understand what you have and whether it still fits your needs."]},{"heading":"Explanation","lines":["First, we look at your current coverage.","Second, we discuss potential gaps, overlaps, and questions you may have.","Third, we explain any options that may be available.","Then you decide whether you want to make any changes.","And if your coverage looks good, we'll tell you that too."]},{"heading":"Call to Action","lines":["Our coverage reviews are free and typically take about 15 minutes.","Tap the booking link in our caption to request a time.","I'm Michael Johnson with The Johnson Agency."]}],"onScreenText":["QUICK TIP","Free • About 15 minutes","1 Your current coverage","2 Gaps, overlaps + questions","3 Your options","You decide","Link in caption to book","The Johnson Agency • (901) 498-5001"],"vaChecklist":"1) Submit script for compliance review. 2) Gather the real-world clips in the shot list (film Michael's on-camera shots first). 3) Edit in CapCut at 9:16: captions on, on-screen text from the list, motion style below, brand colors navy/gold. 4) Schedule on FB + IG Reels for Friday, Jan 29, 2027, 12:15 PM CT.","styleNote":"QUICK TIPS style: short, numbered, do-it-today actions. Visual signature: blue \"QUICK TIP\" tag with a check icon, numbered gold badges, one tip per line or slide.","disclaimer":"This content is for general educational purposes only. Coverage, exclusions, limits, deductibles, discounts, and availability vary by policy, insurer, and state. Please refer to your policy for specific terms and conditions. Contact The Johnson Agency for a personalized coverage review."},"contentStyle":"Quick Tips"}
 ];
 const DISCLAIMER="This content is for general educational purposes only. Coverage, exclusions, limits, deductibles, discounts, and availability vary by policy, insurer, and state. Please refer to your policy for specific terms and conditions. Contact The Johnson Agency for a personalized coverage review.";
+/* Month this file tracks. It names the Firebase folder (johnsonAgencyTracker_2027_01) and the save slot on each device. */
+const TRACKER_MONTH="2027_01";
 </script>
 
 <!-- ================= PLANNER APP ================= -->
@@ -198,7 +200,7 @@ const DISCLAIMER="This content is for general educational purposes only. Coverag
 (function(){
 "use strict";
 /* ---------- setup ---------- */
-const LS_KEY="johnson-planner-2027-01-channels",LS_RESET=LS_KEY+"-reset",OLD_LS="johnson_agency_tracker_2027_01";
+const LS_KEY="johnson-planner-"+TRACKER_MONTH,LS_RESET=LS_KEY+"-reset",OLD_LS="johnson_agency_tracker_"+TRACKER_MONTH;
 const DAYS=["Mon","Tue","Wed","Thu","Fri"];
 const CODE={"Reel":"reel","Carousel":"car","Text Post":"text","Blog Post":"blog"};
 const STY={"Did You Know?":"dyk","Myth vs. Fact":"mvf","Quick Tips":"qt","Common Mistakes":"cm"};
@@ -489,7 +491,7 @@ function csv(){
  const H=["Post #","Date","Day","Time (CT)","Time (Manila)","Channel","Post type","Content style","Face style","Topic","Hook","Call to action","Review level","Status","Question or review note","Made","Approved","Scheduled","Approved by","Approved on","Links","Leads","Notes"];
  dl("johnson-agency-planner-january-2027.csv","\ufeff"+[H].concat(POSTS.map(p=>{const S=peek(p.id),c=p.c;return[p.day,p.date,fmt(p.date,{weekday:"long"}),p.time,manila(p.time),chName(p),p.type,c.contentStyle,c.guide.faceStyle||"",p.t,c.hook,c.cta,LV[p.l],SAY[vis(p)],S.q,y(S.made),p.l==="none"?"Not needed":y(S.appr),y(S.sched),S.apprBy,S.apprOn,S.links.map(l=>l.label+": "+l.url).join(" ; "),S.leads.map(l=>[l.name,l.contact,l.note,l.date].filter(Boolean).join(" | ")).join(" ; "),S.notes]})).map(r=>r.map(q).join(",")).join("\r\n"),"text/csv");
 }
-function backup(){dl("johnson-agency-planner-january-2027-backup.json",JSON.stringify({app:"johnson-planner-2027-01-channels",exportedAt:new Date().toISOString(),progress:STATE},(k,v)=>k==="_dirty"?undefined:v,2),"application/json")}
+function backup(){dl("johnson-agency-planner-january-2027-backup.json",JSON.stringify({app:"johnson-planner-"+TRACKER_MONTH,exportedAt:new Date().toISOString(),progress:STATE},(k,v)=>k==="_dirty"?undefined:v,2),"application/json")}
 $("file").onchange=async e=>{
  const f=e.target.files[0];e.target.value="";if(!f)return;let g;
  try{g=JSON.parse(await f.text());g=g.progress||g;if(!g||typeof g!=="object"||(!Object.keys(g).some(k=>byId[k])))throw 0}catch(x){return toast("That isn't a backup from this planner.")}
@@ -521,10 +523,10 @@ render();savedLabel();
 
 
 <!-- ================= FIREBASE REALTIME DATABASE SYNC =================
-Same database and link as before. This planner saves to a new folder: johnsonAgencyTracker_2027_01_planner
-Your current rule (the one that allows every folder starting with "johnsonAgencyTracker") already covers it.
-If you use the rule that names each folder instead, add this line inside "rules", then Publish:
-    "johnsonAgencyTracker_2027_01_planner": { ".read": true, ".write": "newData.exists()" }
+Same database and link as before. Each month saves to its own folder: johnsonAgencyTracker_YYYY_MM
+(this file: johnsonAgencyTracker_2027_01). For a new month, change TRACKER_MONTH in the content block above.
+Rules: each month's folder needs its own line inside "rules", for example
+    "johnsonAgencyTracker_2027_02": { ".read": true, ".write": "newData.exists()" }
 ===================================================================== -->
 <script>
 (function () {
@@ -533,8 +535,7 @@ If you use the rule that names each folder instead, add this line inside "rules"
     // =========================================================================
     const FIREBASE_DB_URL = "https://johnson-agency-sync-default-rtdb.firebaseio.com/";
 
-    const NODE = "johnsonAgencyTracker_2027_01_planner";   // its own folder, so the old January tracker's data is never overwritten
-    const OLD_NODE = "johnsonAgencyTracker_2027_01";        // the earlier January tracker: read once, to bring progress over
+    const NODE = "johnsonAgencyTracker_" + TRACKER_MONTH;   // one folder per month, e.g. johnsonAgencyTracker_2027_01
     const base = FIREBASE_DB_URL.trim().replace(/\/+$/, "");
     const looksValid = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(base);
     if (!base || /YOUR[-_]/i.test(base) || !looksValid) { console.info("[sync] Firebase URL not set or invalid — running local-only:", base); return; }
@@ -578,10 +579,8 @@ If you use the rule that names each folder instead, add this line inside "rules"
         mirror = data || {};
         // Wipe local data if another device reset the planner since this browser last synced
         const wiped = mirror._reset ? TRACKER.adoptReset(mirror._reset.id) : false;
-        // Brand-new folder: bring over progress saved by the earlier January tracker, once
-        if (!mirror._reset && !Object.keys(mirror).some(k => TRACKER.posts.includes(k))) {
-            try { const r = await fetch(`${base}/${OLD_NODE}.json`); if (r.ok) { const old = await r.json(); if (old && old.posts) TRACKER.importOld(old.posts); } } catch (e) { console.warn("[sync] old tracker not read:", e); }
-        }
+        // First time this planner meets the folder: bring over progress the earlier tracker saved here (under "posts"), once
+        if (!mirror._reset && mirror.posts && !Object.keys(mirror).some(k => TRACKER.posts.includes(k))) { TRACKER.importOld(mirror.posts); TRACKER.rerender(); }
         // Upload ONLY edits this browser made that never reached Firebase (no resurrecting old/removed data)
         const S = TRACKER.getState(), push = {}, first = TRACKER.isFirstSync();
         Object.entries(S).forEach(([id, d]) => { if (d._dirty || (first && !mirror[id] && d.updatedAt > 0)) { d._dirty = true; push[id] = d; } });
